@@ -1,0 +1,4 @@
+interface:
+  display_name: "Live2D 分层原画与交互审阅"
+  short_description: "引导角色设定、选择 Dot（Codex 个人云端智能体）或手动拆件、交互精修并交付 Cubism 分层 PSD"
+  default_prompt: "请使用 $live2d-prep-cubism 检查我的角色资料，按现有进度引导我完成分层制稿和交互审阅。"
