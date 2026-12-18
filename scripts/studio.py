@@ -3,6 +3,8 @@ import argparse
 import base64
 import hashlib
 import io
+import importlib.util
+import sys
 import json
 import re
 from pathlib import Path
@@ -90,7 +92,10 @@ def scene(path):
     layers = data.get('layers')
     check(isinstance(layers, list) and 0 < len(layers) < 32768, 'Invalid layer count')
     assets, seen_ids = {}, set()
-    digest = hashlib.sha256(raw)
+    # Keep the original byte hash available when reviewing older CRLF exports.
+    digest = hashlib.sha256(raw.replace(b'\r\n', b'\n'))
+    legacy = hashlib.sha256(raw)
+    data.pop('legacyFingerprint', None)
     for layer in layers:
         check(isinstance(layer, dict), 'Invalid layer entry')
         name = layer.get('id')
@@ -106,11 +111,16 @@ def scene(path):
         im = png(root, layer.get('file'))
         check(rect_ok([layer.get('x'), layer.get('y'), *im.size], w, h), f'Out of bounds: {name}')
         assets[name] = im
-        digest.update(hashlib.sha256(im.tobytes()).digest())
-        digest.update(str(im.size).encode())
+        blob = hashlib.sha256(im.tobytes()).digest() + str(im.size).encode()
+        digest.update(blob)
+        legacy.update(blob)
     if 'reference' in data and data['reference'] is not None:
         assets['@'] = png(root, data['reference'], (w,h), allow_opaque=True)
-        digest.update(hashlib.sha256(assets['@'].tobytes()).digest())
+        blob = hashlib.sha256(assets['@'].tobytes()).digest()
+        digest.update(blob)
+        legacy.update(blob)
+    if legacy.digest() != digest.digest():
+        data['legacyFingerprint'] = legacy.hexdigest()
     data['fingerprint'] = digest.hexdigest()
     return data, assets
 
@@ -129,8 +139,17 @@ def preview(src, out):
     print(out, len(data['layers']), 'layers', data['fingerprint'][:12])
 
 
+def sibling(name):
+    # -I and PYTHONSAFEPATH omit the script directory. Load only bundled helpers.
+    path = Path(__file__).resolve().with_name(name + '.py')
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def demo(folder):
-    from fixture import make
+    make = sibling('fixture').make
     folder.mkdir(parents=True, exist_ok=False)
     make(folder)
     preview(folder/'scene.json', folder/'review.html')
@@ -150,9 +169,11 @@ def main():
     elif args.command == 'preview':
         preview(args.scene, args.output)
     else:
-        from psd_writer import export
+        export = sibling('psd_writer').export
         export(*scene(args.scene), args.output)
 
 
 if __name__ == '__main__':
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(errors='backslashreplace')
     main()

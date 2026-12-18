@@ -1,10 +1,14 @@
-"""Package an explicit, user-selected brief for Dot or manual operation. No network."""
+"""Package an explicit, user-selected brief for an image agent, Dot or manual operation. No network."""
 import argparse
 import hashlib
 import json
 import re
+import sys
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
+
+
+MODES = ('agent', 'manual', 'dot')
 
 
 def clean(text):
@@ -24,7 +28,10 @@ def build(src, mode, out):
         raise ValueError('Expected a short batch ID, non-empty style, parts and references')
     if out.suffix.lower() != '.zip':
         raise ValueError('Use a fresh .zip file')
-    files, dot_refs, manual_refs, prompt_refs, ids = {}, [], [], [], set()
+    if mode not in MODES:
+        raise ValueError("Unknown packet mode")
+    machine = mode in ('agent', 'dot')
+    files, agent_refs, manual_refs, prompt_refs, ids = {}, [], [], [], set()
     for i, ref in enumerate(refs, 1):
         if not isinstance(ref, dict):
             raise ValueError('Invalid reference entry')
@@ -39,11 +46,11 @@ def build(src, mode, out):
         name = f'refs/ref_{i:02d}' + path.suffix.lower()
         files[name] = path.read_bytes()
         use_clean = clean(use)
-        dot_refs.append(f'{name}  {use_clean}')
+        agent_refs.append(f'{name}  {use_clean}')
         manual_refs.append(f'图{i}（{name}）  {use_clean}')
         prompt_refs.append(f'参考图{i}：{use_clean}。')
-    guide = '\n'.join(dot_refs if mode == 'dot' else manual_refs)
-    prompt_guide = '\n'.join(dot_refs if mode == 'dot' else prompt_refs)
+    guide = '\n'.join(agent_refs if machine else manual_refs)
+    prompt_guide = '\n'.join(agent_refs if machine else prompt_refs)
     for part in parts:
         if not isinstance(part, dict):
             raise ValueError('Invalid part entry')
@@ -54,7 +61,7 @@ def build(src, mode, out):
         if not all(isinstance(part.get(k), str) and part[k].strip() for k in ('target', 'keep', 'omit', 'extend', 'check')):
             raise ValueError('Missing brief field for ' + name)
     names = [part['id'] + '.png' for part in parts]
-    if mode == 'dot':
+    if machine:
         start = (f'本批仅处理 {batch} 的 {len(parts)} 个部件。先打开所有参考图，缺图或不支持带图生成时说明问题并停止。'
                  '依次逐件使用原参考图生成，每项一次，保留原生透明 PNG。失败项单列，不自行追加调用。'
                  f'按下列精确文件名检查方向和透明边缘，仅将成功项放入 {batch}_results.zip。')
@@ -74,7 +81,7 @@ def build(src, mode, out):
                  + '。\n单件、原方向、四周透明留边。'
                  '保留抗锯齿，输出真实透明 RGBA PNG，不含拼版、文字、底板或棋盘纹。')
         lines.append(f"{i:02d}  {name}.png   检查 {clean(part['check'])}")
-        if mode == 'dot':
+        if machine:
             lines.append(brief + '\n保存为 ' + name + '.png。')
         else:
             files[f'prompts/{i:02d}_{name}.txt'] = brief.encode()
@@ -98,10 +105,13 @@ def build(src, mode, out):
     print(mode, out, len(parts), 'parts; local archive only')
 
 
-if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('brief',type=Path)
-    p.add_argument('mode',choices=['dot','manual'])
-    p.add_argument('output',type=Path)
-    args=p.parse_args()
-    build(args.brief,args.mode,args.output)
+if __name__ == '__main__':
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(errors='backslashreplace')
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('brief', type=Path)
+    p.add_argument('mode', choices=MODES,
+                   help='agent for an image assistant, manual for individual prompts, dot for legacy jobs')
+    p.add_argument('output', type=Path)
+    args = p.parse_args()
+    build(args.brief, args.mode, args.output)

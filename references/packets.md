@@ -30,13 +30,14 @@
 把下列命令中的 `SKILL_DIR` 换成实际技能目录，在批次目录执行匹配用户选择的**一条**。Python 3.10+，打包只用标准库，不访问网络。
 
 ```text
-python SKILL_DIR/scripts/packet.py brief.json dot Face_01_r1_dot.zip
-python SKILL_DIR/scripts/packet.py brief.json manual Face_01_r1_manual.zip
+python "SKILL_DIR/scripts/packet.py" brief.json agent Face_01_r1_agent.zip
+python "SKILL_DIR/scripts/packet.py" brief.json dot Face_01_r1_dot.zip
+python "SKILL_DIR/scripts/packet.py" brief.json manual Face_01_r1_manual.zip
 ```
 
-## 选 Dot
+## 选生图助手
 
-Dot 指 GPT 的 Codex 内的个人云端智能体。包内 `START_HERE.txt` 由 Dot 阅读，包含批次、参考文件、精确输出名、逐件要求、失败处理和归档规则。`manifest.json` 给接稿端使用。派发文案可直接复制。
+通用批量包使用 `agent`。用户指定 Dot 时可沿用 `dot`，两者的执行说明相同，`manifest.json` 中保留实际模式名。执行方应能读取参考图、按图生成透明 PNG 和按名回传。包内 `START_HERE.txt` 由执行方阅读，包含批次、参考文件、精确输出名、逐件要求、失败处理和归档规则。`manifest.json` 给接稿端使用。以下文案适用于示例批次，实际派发前按 `batch` 替换压缩包名称。
 
 > 请打开附件的 START_HERE.txt 并实际查看参考图。逐项带图生成，每项一次，每次只提供一个目标部件。不能携图时先报告，勿凭空补画。仅将成功的原始透明 PNG 按指定名称放进 Face_01_r1_results.zip，另列失败项与质检结果。
 

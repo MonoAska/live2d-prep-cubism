@@ -2,48 +2,63 @@
 
 **简体中文** · [English](README.md)　 [如何使用](#如何使用) · [交互预览](#交互预览) · [命令行](#命令行)
 
-从一张立绘开始，让 AI 帮你规划拆件、准备补画任务。拿到透明 PNG 后，在浏览器里对齐图层、标注修改意见，再导出 **Cubism 分层 PSD 和裁切清单**。
+**Live2D Prep** 是一款通用 Agent Skill。给助手一张角色立绘，先规划拆件、准备补画任务，再用透明 PNG 试装、标注修改意见，最后导出 **Cubism 分层 PSD 和裁切清单**。
 
 ## 如何使用
 
-**复制这段提示词，让 AI 帮你安装。** 在角色项目里打开 Codex 等能读写文件、运行命令的助手。它会用内置的示例猫测试整个流程，暂时不需要你的原画。
+**复制下面的提示词，让助手安装并自检。** 在角色项目里打开能读写本地文件、运行命令的 AI 助手。即使它没有技能菜单，也能直接读取 `SKILL.md`。自检使用内置示例猫，无需上传角色图或配置生图服务。
 
 ```text
-请从这个 GitHub 仓库安装技能。
-github.com/MonoAska/live2d-prep-cubism
+请在当前项目安装并验证这个 GitHub 仓库
+MonoAska/live2d-prep-cubism
 
-安装到当前项目的技能目录。Codex 使用
-.agents/skills/live2d-prep-cubism
-已有安装请核对来源并保留本地修改。
-阅读 SKILL.md，检查 Python 3.10+，
-在虚拟环境中准备 Pillow 10+ 和 ImageCms。
-用 scripts/studio.py 运行 demo 和 psd，
-在新目录验证审阅页、16 层 PSD 和层表。
-给我安装位置、预览和 PSD 的链接。
-失败请说明原因，不上传素材或派发任务。
+先检查已有安装，保留本地修改。
+把完整仓库放入你支持的项目技能目录。
+如果没有原生技能支持，改用
+tools/live2d-prep-cubism
+直接读取安装目录里的 SKILL.md。
+
+使用 Python 3.10+ 虚拟环境，安装
+Pillow 10+ 并验证 PIL.ImageCms 可用。
+按 references/review.md 的示例，
+用 scripts/studio.py 运行 demo 和 psd。
+在项目的新目录检查 review.html、
+16 层 sample.psd 和 sample.layers.json。
+
+告诉我安装路径、调用方法和输出位置。
+说明失败或未执行的步骤。仅做本地自检，
+不要上传素材、调用生图或派发任务。
 ```
 
 ### 开始自己的角色
 
-附上立绘或三视图，在 Codex 中发送下面这段话。只有正面图也能开始。
+附上立绘或三视图，把下面这段话发给助手。只有正面图也能开始。
 
 ```text
-请使用 $live2d-prep-cubism 查看角色图。
-保留原设，先确认我要做哪些动作，
-再给出首批拆件计划。需要补画时，
-请先问我想交给 Dot 还是自己操作。
+请读取 live2d-prep-cubism 的 SKILL.md，
+按其中的流程检查我提供的角色图。
+保留原设，先确认动作需求，再规划首批拆件。
+如果需要补画，先问我想交给哪个生图助手，
+还是自己手动完成。等我选好再打包。
 ```
 
 <details>
-<summary><strong>手动安装，或用于其他 AI 助手</strong></summary>
+<summary><strong>手动安装与各助手的调用方式</strong></summary>
 
-在项目根目录运行下列命令。已有同名目录时，先检查现有版本。
+在项目根目录运行下列命令即可获取完整工具。已有同名目录时，先检查现有版本。需要自动发现技能时，按下表替换命令末尾的目标目录。
 
 ```bash
-git clone https://github.com/MonoAska/live2d-prep-cubism.git .agents/skills/live2d-prep-cubism
+git clone https://github.com/MonoAska/live2d-prep-cubism.git tools/live2d-prep-cubism
 ```
 
-使用 Claude Code 时，可将目标目录改为 `.claude/skills/live2d-prep-cubism`。使用 Antigravity 时，按本机配置选择项目技能目录或 `~/.gemini/config/skills/live2d-prep-cubism`。仓库内含 [技能说明](SKILL.md) 和 [Codex 配置](agents/openai.yaml)。
+| 助手 | 项目内的安装目录 | 启动 |
+|---|---|---|
+| 其他助手 | 如 `tools/live2d-prep-cubism` | 指明 [SKILL.md](SKILL.md) 的路径，按需读取配套文件 |
+| [Antigravity](https://antigravity.google/docs/skills/) | `.agents/skills/live2d-prep-cubism` | `/live2d-prep-cubism` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/live2d-prep-cubism` | `/live2d-prep-cubism` |
+| Codex | `.agents/skills/live2d-prep-cubism` | `$live2d-prep-cubism` |
+
+保留整个目录结构。[OpenAI 配置](agents/openai.yaml) 仅用于对应客户端。纯对话助手可以协助规划和写提示词，生成本地文件需在有命令权限的环境中运行脚本。
 
 如果助手未发现该技能，重新打开项目，或让它直接读取安装目录下的 `SKILL.md`。也可以[单独运行脚本](#命令行)。
 
@@ -67,7 +82,7 @@ git clone https://github.com/MonoAska/live2d-prep-cubism.git .agents/skills/live
 ## 制作流程
 
 1. **核对原设。** 选定正面基准，结合侧背图确认遮挡。按需要的动作拆层，记录画布坐标、绘制顺序和裁切源。
-2. **准备补画。** 可以交给 Dot（Codex 云端助手）批量执行，也可以用逐件独立的提示词自己操作。脚本只在本地打包，发给谁由你决定。
+2. **准备补画。** 可以交给支持带图生成的助手批量执行，也可以用逐件独立的提示词自己操作。脚本只在本地打包，发给谁由你决定。
 3. **装配与返修。** 检查透明 PNG，把部件放回统一画布。用同一取景对比改动，逐轮保留审阅页。
 4. **交给建模。** 导出分层 PSD 和 `.layers.json`，在 Cubism 内设置裁切。需要继续做动态时，再比较 Cubism 建模和自研引擎。
 
@@ -117,7 +132,7 @@ python scripts/studio.py psd scene.json character-v02.psd
 </details>
 
 <details>
-<summary><strong>为 Dot 或手动操作打包补画任务</strong></summary>
+<summary><strong>为生图助手或手动操作打包补画任务</strong></summary>
 
 将下方示例保存为 `brief.json`，把参考图放在配置文件旁边，按执行方式选择一条命令。
 
@@ -143,14 +158,17 @@ python scripts/studio.py psd scene.json character-v02.psd
 ```
 
 ```bash
-# Dot 包包含逐件指令、命名和回传规则
+# 生图助手包包含逐件提示词、命名和回传规则
+python scripts/packet.py brief.json agent Face_01_r1_agent.zip
+
+# 兼容旧版 Dot 工作流，交付规则与 agent 相同
 python scripts/packet.py brief.json dot Face_01_r1_dot.zip
 
 # 手操包将每件的纯画面提示词放在 prompts/ 中
 python scripts/packet.py brief.json manual Face_01_r1_manual.zip
 ```
 
-两个包都包含 `START_HERE.txt`、`refs/` 及带 SHA-256 的 `manifest.json`。
+各模式的固定说明使用中文。包内均包含 `START_HERE.txt`、`refs/` 及带 SHA-256 的 `manifest.json`。
 
 </details>
 
@@ -160,7 +178,7 @@ python scripts/packet.py brief.json manual Face_01_r1_manual.zip
 - **图层**　ID 以字母开头，仅含 ASCII 字母、数字和下划线，最多 31 个字符，忽略大小写后仍须唯一。切片使用带透明信息的 PNG，推荐 8 位 RGBA。工具也支持 LA 和带透明信息的调色板图。参考图可用同画布 RGB PNG。
 - **颜色**　检查 PNG 位深，拒绝 16 位输入。用 ImageCms 检查嵌入的 ICC 配置，输入按 sRGB 准备。
 - **输出**　PSD v1，RGB 8 位、sRGB、独立像素层、普通混合、未压缩。画布单边最多 30,000 px，总面积最多 8,000 万像素。接近 2 GB 时建议分稿。
-- **回读**　导出器检查文件头、段长度、层记录、逐层通道像素和合并预览，失败时清理本次新建的输出。仍需在 Cubism 中导入、保存并重开确认。
+- **回读**　导出器检查文件头、段长度、层记录、逐层通道像素和合并预览段长度。若层表写入失败，请核对已生成的 PSD，改用新文件名重试。仍需在 Cubism 中导入、保存并重开确认。
 
 </details>
 
