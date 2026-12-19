@@ -1,120 +1,152 @@
-![Live2D Prep · 为 Cubism 准备分层 PSD](assets/banner.svg)
+<div align="center">
 
-**简体中文** · [English](README.md)　 [如何使用](#如何使用) · [交互预览](#交互预览) · [命令行](#命令行)
+<img src="assets/banner.svg" alt="live2d-prep-cubism banner" width="100%" />
 
-**Live2D Prep** 是一款通用 Agent Skill。给助手一张角色立绘，先规划拆件、准备补画任务，再用透明 PNG 试装、标注修改意见，最后导出 **Cubism 分层 PSD 和裁切清单**。
+</div>
 
-## 如何使用
+# 让你的 OC 活起来
 
-**复制下面的提示词，让助手安装并自检。** 在角色项目里打开能读写本地文件、运行命令的 AI 助手。即使它没有技能菜单，也能直接读取 `SKILL.md`。自检使用内置示例猫，无需上传角色图或配置生图服务。
+只需要一张角色图片，告诉 AI 你想要什么。
+
+它会引导你完成角色制作、拆分、建模和调整，最后让你的角色出现在桌面上。
+
+**不会画画？没关系。**\
+**不会建模？没关系。**\
+**从来没有使用过 Live2D？也没关系。**
+
+你只需要决定她是不是你喜欢的样子。
+
+> 从单张图开始，AI 会先带你看局部试装效果。自动绑定使用单独安装的 [PSD2Live](https://github.com/tsunehimatoi/psd2live)。桌面展示还需要兼容的播放器，一键启动和长时间运行仍在测试中。
+
+<div align="center">
+
+<p>
+  <a href="README.md">English</a> ·
+  <a href="README_zh.md"><strong>简体中文</strong></a>
+</p>
+
+<p>
+  <a href="https://github.com/MonoAska/live2d-prep-cubism/stargazers"><img src="https://img.shields.io/github/stars/MonoAska/live2d-prep-cubism?style=flat-square&color=80ebcf&labelColor=111f36" alt="GitHub Stars" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-48b8d0?style=flat-square&labelColor=111f36" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-38bdf8?style=flat-square&labelColor=111f36&logo=python&logoColor=white" alt="Python 3.10+" />
+  <img src="https://img.shields.io/badge/Review-Offline-c084fc?style=flat-square&labelColor=111f36" alt="离线审阅" />
+</p>
+
+<p>
+  <a href="#立刻开始">立刻开始</a> ·
+  <a href="#效果预览">效果预览</a> ·
+  <a href="#当前已验证范围">已验证范围</a> ·
+  <a href="#开发者与命令行展开查看">开发者与命令行</a>
+</p>
+
+</div>
+
+---
+
+## 立刻开始
+
+### 已有 AI 桌面助手（如 OpenAI Codex）
+
+直接复制下面这句话发给你的 AI 助手，不需要打开命令行，也不用手动配路径：
 
 ```text
-请在当前项目安装并验证这个 GitHub 仓库
-MonoAska/live2d-prep-cubism
-
-先检查已有安装，保留本地修改。
-把完整仓库放入你支持的项目技能目录。
-如果没有原生技能支持，改用
-tools/live2d-prep-cubism
-直接读取安装目录里的 SKILL.md。
-
-使用 Python 3.10+ 虚拟环境，安装
-Pillow 10+ 并验证 PIL.ImageCms 可用。
-按 references/review.md 的示例，
-用 scripts/studio.py 运行 demo 和 psd。
-在项目的新目录检查 review.html、
-16 层 sample.psd 和 sample.layers.json。
-
-告诉我安装路径、调用方法和输出位置。
-说明失败或未执行的步骤。仅做本地自检，
-不要上传素材、调用生图或派发任务。
+请从 https://github.com/MonoAska/live2d-prep-cubism 安装这个技能，检查能否使用，然后带我做一只桌宠。
 ```
 
-### 开始自己的角色
+按提示确认安装后，直接把你的角色图片（只有一张正面图也可以）、分层 PSD 或现有模型文件夹发给它即可。想局部修改时直接说“眼睛小一点，头发别变”或“恢复上一版眼睛，其他都保留”。
 
-附上立绘或三视图，把下面这段话发给助手。只有正面图也能开始。
+### 还没有 AI 助手？
 
-```text
-请读取 live2d-prep-cubism 的 SKILL.md，
-按其中的流程检查我提供的角色图。
-保留原设，先确认动作需求，再规划首批拆件。
-如果需要补画，先问我想交给哪个生图助手，
-还是自己手动完成。等我选好再打包。
+👉 查看一页式入门：[首次上手与安装指南](references/onboarding.md)（含官方宿主下载、一次性登录提示，以及重复安装/卸载不删作品说明）。
+
+---
+
+## 效果预览
+
+<div align="center">
+  <img src="assets/preview.png" alt="离线图层审阅台演示界面，展示内置 16 层示例猫" width="100%" />
+  <p><sub>离线单文件图层审阅台（<code>studio.py</code>）：支持同尺度 A/B 分屏对照、姿态切换、1/10 px 微调与红框批注。新手也可以直接用自然语言或圈注截图提出修改，不强制导出 JSON。内置 16 层示例猫仅用于自检或主动体验，有角色图时会直接从你的图开始。</sub></p>
+</div>
+
+---
+
+## 工作方式
+
+```mermaid
+flowchart LR
+    A["给图 / 分层 PSD / 现成模型<br/>自动识别起点与续做记录"] --> B["离线试装与自然语言精修<br/>保留原画特征 · 支持按件回退"]
+    B --> C{"交付目标"}
+    C -->|"只要分层稿"| D1["RGB8 sRGB 分层 PSD<br/>完成即停"]
+    C -->|"动态预览 / 桌宠"| D2["PSD2Live 自动绑定<br/>复核眼口分类 · 导出校验"]
+    D2 --> D3["运行包校验与桌宠交付<br/>区分五级实测结论"]
+    C -->|"手工精修 / 直播"| D4["Cubism 建模 / 自研引擎<br/>或 WebGL + OBS 分支"]
 ```
+
+- **自动选最短路径**：已有分层 PSD 不重新拆图，已有完整运行包直接体检交付；新会话说“继续”即可按 `progress.md` 接上，不重复扣费、不改写原件。
+- **按需展开复杂度**：只有正面图就能开工，默认不追问三视图、执行方式或技术路线；所有改动落在独立工作副本，未经授权不上传角色、不装软件、不开摄像头。
+- **保留原有完整能力**：支持 **Dot**（GPT 的 Codex 内的个人云端智能体）与手操双轨发包、离线 HTML 审阅、Cubism 分层 PSD 导出、PSD2Live 本机 MCP 接入与 WebGL / OBS 直播分支。
+
+---
+
+## 当前已验证范围
+
+本技能严格区分五级交付结论（**静态试装 / 动态预览 / 可重开工程 / 已验证运行包 / 已验证桌宠**），未实机通过的环节如实标注：
+
+| 环节 | 当前状态 | 说明 |
+|---|---|---|
+| 离线发包（Dot / 手操）与回稿校验 | **已验证** | 仅需 Python 3.10+ 标准库，含 SHA-256 清单与路径安全校验 |
+| 离线 HTML 审阅台与 RGB8 sRGB PSD 导出 | **已验证** | 含真实 sRGB ICC 色彩变换校验、8 位深检查与全段二进制回读，支持中文与带空格路径 |
+| 只读环境自检与运行包体检（`doctor.py` / `check_delivery.py`） | **基础检查通过** | 请指定 `.model3.json` 入口。检查文件引用、大小写、路径范围和文件头，实际显示效果需在播放器中验证。 |
+| PSD2Live 本机导入、眼口纠偏与工程复开 | **部分验证** | 在 Windows x64 和 PSD2Live 3.15.0 上用两份分层 PSD 测过眨眼、张口和转头。遇到闭眼残色或口腔隐藏时，按[眼口绑定纠偏指南](references/psd2live.md#eye-mouth)复核。 |
+| 本机桌宠播放器一键复开与长时运行 | **待实机验证** | 当前先交付已验证运行包与可重开工程，完成播放器复开与稳定性验收后再启用“已验证桌宠”承诺 |
+
+---
+
+## 开发者与命令行（展开查看）
 
 <details>
-<summary><strong>手动安装与各助手的调用方式</strong></summary>
-
-在项目根目录运行下列命令即可获取完整工具。已有同名目录时，先检查现有版本。需要自动发现技能时，按下表替换命令末尾的目标目录。
+<summary><strong>1. 手动安装技能与环境依赖</strong></summary>
 
 ```bash
-git clone https://github.com/MonoAska/live2d-prep-cubism.git tools/live2d-prep-cubism
+# 克隆到 Codex / Antigravity / 通用项目技能目录
+git clone https://github.com/MonoAska/live2d-prep-cubism.git .agents/skills/live2d-prep-cubism
 ```
 
-| 助手 | 项目内的安装目录 | 启动 |
-|---|---|---|
-| 其他助手 | 如 `tools/live2d-prep-cubism` | 指明 [SKILL.md](SKILL.md) 的路径，按需读取配套文件 |
-| [Antigravity](https://antigravity.google/docs/skills/) | `.agents/skills/live2d-prep-cubism` | `/live2d-prep-cubism` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/live2d-prep-cubism` | `/live2d-prep-cubism` |
-| Codex | `.agents/skills/live2d-prep-cubism` | `$live2d-prep-cubism` |
-
-保留整个目录结构。[OpenAI 配置](agents/openai.yaml) 仅用于对应客户端。纯对话助手可以协助规划和写提示词，生成本地文件需在有命令权限的环境中运行脚本。
-
-如果助手未发现该技能，重新打开项目，或让它直接读取安装目录下的 `SKILL.md`。也可以[单独运行脚本](#命令行)。
+- `packet.py`、`doctor.py`、`check_delivery.py` 仅依赖 **Python 3.10+ 标准库**，零联网。
+- `studio.py` 与 `psd_writer.py` 需要 **Pillow 10+（含 ImageCms）**：
+  ```bash
+  python -m pip install "Pillow>=10"
+  ```
+- OpenAI Codex 内置 [`agents/openai.yaml`](agents/openai.yaml)，也可用 `$live2d-prep-cubism` 直接调用。
 
 </details>
 
-## 交互预览
+<details>
+<summary><strong>2. 命令行速查与测试</strong></summary>
 
-![离线图层审阅台，左侧是示例猫，右侧可切换眨眼、微调图层和记录批注](assets/preview.png)
+| 命令 | 依赖 | 用途 |
+|---|---|---|
+| `python scripts/doctor.py <packet\|assembly\|rig\|delivery\|all> [--workdir DIR] [--json]` | Python 3.10+ 标准库 | 只读按步骤检查本机依赖、目录可写性与回环 MCP 端口 |
+| `python scripts/studio.py demo <目录>` | Python 3.10+, Pillow 10+ | 生成 16 层示例猫、`scene.json` 与离线 `review.html` |
+| `python scripts/studio.py preview <scene.json> <输出.html>` | Python 3.10+, Pillow 10+ | 生成带场景指纹的离线单文件审阅页 |
+| `python scripts/studio.py psd <scene.json> <输出.psd>` | Python 3.10+, Pillow 10+ | 导出带全段二进制回读的 RGB8 sRGB PSD v1 与 `.layers.json` |
+| `python scripts/packet.py <brief.json> <agent\|dot\|manual> <输出.zip>` | Python 3.10+ 标准库 | 生成生图助手、Dot（Codex 个人云端智能体）或手操提示词包 |
+| `python scripts/check_delivery.py <model3.json或目录> [--json]` | Python 3.10+ 标准库 | 只读校验运行包引用、大小写、路径越界与孤立 `.moc3` |
+| `python -B -m unittest discover -s tests -v` | Python 3.10+ 标准库 | 运行 `doctor.py` 与 `check_delivery.py` 单元测试 |
 
-**试着把吊牌向右挪 1 像素。** 打开示例的 `review.html`，选择「吊牌」取景和 `Badge` 图层。点一次右箭头，再切到「分屏对比」，拖动滑杆看调整前后的差异。
-
-| 想检查什么 | 在审阅台里怎么做 |
-|---|---|
-| 闭眼时还有没有高光 | 在「常态」和「眨眼」之间切换，放大眼部 |
-| 轮廓是否有白边或断口 | 切换深浅底、绿底和棋盘格，逐层开关显示 |
-| 关节位置偏了多少 | 拖动图层，点箭头微调 1 px，按住 Shift 再点移动 10 px |
-| 怎么让 AI 找到问题 | 框选区域，写下修改意见并记录，导出反馈 JSON 交给 AI |
-
-审阅页可离线打开，内嵌参考图和隐藏图层。分享前请检查素材权限。页面中的试调仅保存在内存里，**关闭前导出反馈**，确认后再由 AI 更新场景文件。
-
-## 制作流程
-
-1. **核对原设。** 选定正面基准，结合侧背图确认遮挡。按需要的动作拆层，记录画布坐标、绘制顺序和裁切源。
-2. **准备补画。** 可以交给支持带图生成的助手批量执行，也可以用逐件独立的提示词自己操作。脚本只在本地打包，发给谁由你决定。
-3. **装配与返修。** 检查透明 PNG，把部件放回统一画布。用同一取景对比改动，逐轮保留审阅页。
-4. **交给建模。** 导出分层 PSD 和 `.layers.json`，在 Cubism 内设置裁切。需要继续做动态时，再比较 Cubism 建模和自研引擎。
-
-[任务包与回稿](references/packets.md) · [场景配置与审阅](references/review.md) · [后续路线对比](references/routes.md)
-
-## 命令行
-
-可以独立运行脚本。以下命令从技能仓库根目录执行，使用 Python 3.10+。建议先激活虚拟环境。仅制作任务包时，Python 标准库就够了。
-
-```bash
-python -m pip install "Pillow>=10"
-python -c "from PIL import ImageCms"
-python scripts/studio.py demo review-demo
-python scripts/studio.py psd review-demo/scene.json review-demo/sample.psd
-```
-
-用浏览器打开 `review-demo/review.html`。分层稿和层表分别是 `sample.psd` 和 `sample.layers.json`。再次运行时请使用新的目录和文件名。
+</details>
 
 <details>
-<summary><strong>用自己的 PNG 生成审阅页和 PSD</strong></summary>
+<summary><strong>3. <code>scene.json</code> 与 <code>brief.json</code> 配置示例</strong></summary>
 
-将下方示例保存为 `scene.json`，按实际素材修改文件名、尺寸和坐标。图层按从后到前排列。`L` 指角色自身左侧，出现在未镜像正面画面的右边。
+**`scene.json`（离线审阅与 PSD 导出）**
 
 ```json
 {
   "title": "表情试装 v02",
   "size": [1000, 1200],
   "states": ["常态", "闭眼"],
-  "views": {
-    "脸部": [180, 80, 640, 650],
-    "眼部": [290, 290, 420, 165]
-  },
+  "views": {"脸部": [180, 80, 640, 650], "眼部": [290, 290, 420, 165]},
   "layers": [
     {"id": "Face", "file": "parts/face.png", "x": 200, "y": 100},
     {"id": "White_L", "file": "parts/white.png", "x": 530, "y": 330, "states": ["常态"]},
@@ -124,17 +156,7 @@ python scripts/studio.py psd review-demo/scene.json review-demo/sample.psd
 }
 ```
 
-```bash
-python scripts/studio.py preview scene.json review-v02.html
-python scripts/studio.py psd scene.json character-v02.psd
-```
-
-</details>
-
-<details>
-<summary><strong>为生图助手或手动操作打包补画任务</strong></summary>
-
-将下方示例保存为 `brief.json`，把参考图放在配置文件旁边，按执行方式选择一条命令。
+**`brief.json`（Dot / 手操生图发包）**
 
 ```json
 {
@@ -157,33 +179,52 @@ python scripts/studio.py psd scene.json character-v02.psd
 }
 ```
 
-```bash
-# 生图助手包包含逐件提示词、命名和回传规则
-python scripts/packet.py brief.json agent Face_01_r1_agent.zip
-
-# 兼容旧版 Dot 工作流，交付规则与 agent 相同
-python scripts/packet.py brief.json dot Face_01_r1_dot.zip
-
-# 手操包将每件的纯画面提示词放在 prompts/ 中
-python scripts/packet.py brief.json manual Face_01_r1_manual.zip
-```
-
-各模式的固定说明使用中文。包内均包含 `START_HERE.txt`、`refs/` 及带 SHA-256 的 `manifest.json`。
-
 </details>
 
 <details>
-<summary><strong>输入要求、文件限制与校验范围</strong></summary>
+<summary><strong>4. 目录结构与边界说明</strong></summary>
 
-- **图层**　ID 以字母开头，仅含 ASCII 字母、数字和下划线，最多 31 个字符，忽略大小写后仍须唯一。切片使用带透明信息的 PNG，推荐 8 位 RGBA。工具也支持 LA 和带透明信息的调色板图。参考图可用同画布 RGB PNG。
-- **颜色**　检查 PNG 位深，拒绝 16 位输入。用 ImageCms 检查嵌入的 ICC 配置，输入按 sRGB 准备。
-- **输出**　PSD v1，RGB 8 位、sRGB、独立像素层、普通混合、未压缩。画布单边最多 30,000 px，总面积最多 8,000 万像素。接近 2 GB 时建议分稿。
-- **回读**　导出器检查文件头、段长度、层记录、逐层通道像素和合并预览段长度。若层表写入失败，请核对已生成的 PSD，改用新文件名重试。仍需在 Cubism 中导入、保存并重开确认。
+```text
+live2d-prep-cubism/
+├── SKILL.md                 # 主技能指令（新手默认最短路径 + 五级如实交付）
+├── agents/openai.yaml       # Codex 技能元数据
+├── references/
+│   ├── onboarding.md        # 一页式安装、无宿主引导与卸载安全说明
+│   ├── recovery.md          # 起点识别、progress.md 模板、局部回退与异常处理
+│   ├── packets.md           # Dot（Codex 个人云端智能体）与手操发包及验收规则
+│   ├── review.md            # scene.json 规范、自然语言审阅闭环与 PSD 限制
+│   ├── psd2live.md          # PSD2Live 本机 MCP 握手、已知限制与绑定复核
+│   ├── desktop.md           # 桌宠播放器筛选、复开验收与降级交付规则
+│   └── routes.md            # PSD2Live / Cubism / 自研引擎 / 直播分支对比
+├── scripts/
+│   ├── doctor.py            # 只读按步骤环境自检（纯标准库）
+│   ├── check_delivery.py    # 只读运行包引用校验（纯标准库）
+│   ├── studio.py            # 素材校验、离线 HTML 审阅台与 PSD CLI
+│   ├── psd_writer.py        # 扁平 RGBA PSD v1 写入器（含 sRGB ICC 与全段回读）
+│   ├── packet.py            # Dot / 手操双轨离线发包脚本
+│   └── fixture.py           # 零外部素材 16 层示例猫生成器
+├── tests/
+│   ├── test_doctor.py       # doctor.py 单元测试
+│   └── test_delivery.py     # check_delivery.py 单元测试
+├── assets/
+│   ├── review.html          # 受 CSP 保护的离线图层审阅台模板
+│   ├── banner.svg           # 仓库顶部 Banner
+│   └── preview.png          # 审阅台演示截图
+├── README.md                # 英文首页
+├── README_zh.md             # 中文首页
+└── LICENSE                  # MIT 开源协议
+```
+
+- **边界与隐私**：本地审阅 HTML 内嵌全部图层（含隐藏层），请勿默认外发；PSD v1 写入器限制单边 ≤ `30,000 px`、总像素 ≤ `8,000 万`、输出 `< 2 GB`，超限时分稿不擅自缩图；本技能不附带第三方安装包、模型权重、访问令牌或私人角色原稿。
 
 </details>
 
-## 进入 Cubism 前
+---
 
-审阅台会模拟 `clip` 裁切，PSD 则保留完整图层。比如虹膜可能在刚导入时超出眼白，请按层表设置同侧眼白的裁切 ID。变形器、关键形、物理和面捕绑定属于后续建模工作。
+## 开源协议与致谢
 
-[MIT 许可证](LICENSE) · [查看技能说明](SKILL.md) · [反馈问题](https://github.com/MonoAska/live2d-prep-cubism/issues)
+本 Skill 的代码和文档采用 [MIT 许可](LICENSE)。
+
+感谢 [tsunehimatoi 和 PSD2Live 贡献者](https://github.com/tsunehimatoi/psd2live)。AI 助手通过本机 MCP 接口调用 PSD2Live 完成自动绑定、姿态预览和模型导出。PSD2Live 需单独安装，本仓库未捆绑其源码、程序或运行库。
+
+按 [PSD2Live 3.15.0 的许可说明](https://github.com/tsunehimatoi/psd2live/blob/v3.15.0/README.md#许可)，应用整体采用 GPL-3.0，部分模块（包括 p2lrt 运行时）采用 MIT。若要分发相关组件，请核对所用版本的模块许可和[第三方声明](https://github.com/tsunehimatoi/psd2live/blob/v3.15.0/THIRD_PARTY_NOTICES.md)。使用 Live2D 官方 SDK 或运行库时，还需遵守其适用许可。

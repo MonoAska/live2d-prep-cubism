@@ -1,4 +1,4 @@
 interface:
-  display_name: "Live2D 分层原画与交互审阅"
-  short_description: "规划 Live2D 拆件、准备批量或手动补画包、交互审阅并导出 Cubism 分层 PSD"
-  default_prompt: "请使用 $live2d-prep-cubism 检查我的角色资料，按现有进度引导我完成分层制稿和交互审阅。"
+  display_name: "Live2D 角色制稿与可动交付"
+  short_description: "发一张角色图或现有分层稿/模型包即可开始：自动识别进度、离线试装精修、Dot（Codex 个人云端智能体）或手操发包、Cubism PSD 交付、PSD2Live 绑定校验与桌宠续做"
+  default_prompt: "请使用 $live2d-prep-cubism 检查我提供的角色图片或文件，按最短路径带我制作或续做 Live2D 角色。"

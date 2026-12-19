@@ -1,127 +1,158 @@
-![Live2D Prep · Layered PSDs for Cubism](assets/banner.svg)
+<div align="center">
 
-**English** · [简体中文](README_zh.md)　 [How to use](#how-to-use) · [Preview](#preview) · [CLI](#cli)
+<img src="assets/banner.svg" alt="live2d-prep-cubism banner" width="100%" />
 
-**Live2D Prep** is an Agent Skill for turning a character illustration into a **layered PSD and clipping map for Cubism**. Plan layers with your assistant, prepare art requests, then align transparent PNGs and mark up revisions in an offline browser.
+</div>
 
-## How to use
+# 让你的 OC 活起来
 
-**Copy this prompt to install and test the skill.** Open your project in any assistant that can read and write local files and run commands. It can read `SKILL.md` directly even without native skill support. The built-in cat demo needs no artwork or image generation service.
+只需要一张角色图片，告诉 AI 你想要什么。
+
+它会引导你完成角色制作、拆分、建模和调整，最后让你的角色出现在桌面上。
+
+**不会画画？没关系。**\
+**不会建模？没关系。**\
+**从来没有使用过 Live2D？也没关系。**
+
+你只需要决定她是不是你喜欢的样子。
+
+> 自动绑定使用单独安装的 [PSD2Live](https://github.com/tsunehimatoi/psd2live)。桌面展示还需要兼容的播放器，一键启动和长时间运行仍在测试中。[查看中文上手指南](README_zh.md#立刻开始)
+
+## Bring your OC to life
+
+Share a character image and tell your AI assistant what you have in mind. It will guide you through separating the artwork into layers, rigging your character, and adjusting how she moves. You can start without drawing, modeling, or Live2D experience. You decide when she looks right.
+
+Automatic rigging uses a separate installation of [PSD2Live](https://github.com/tsunehimatoi/psd2live). Desktop display requires a compatible player. One-click launch and long sessions are still under test.
+
+<div align="center">
+
+<p>
+  <a href="README.md"><strong>English</strong></a> ·
+  <a href="README_zh.md">简体中文</a>
+</p>
+
+<p>
+  <a href="https://github.com/MonoAska/live2d-prep-cubism/stargazers"><img src="https://img.shields.io/github/stars/MonoAska/live2d-prep-cubism?style=flat-square&color=80ebcf&labelColor=111f36" alt="GitHub Stars" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-48b8d0?style=flat-square&labelColor=111f36" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-38bdf8?style=flat-square&labelColor=111f36&logo=python&logoColor=white" alt="Python 3.10+" />
+  <img src="https://img.shields.io/badge/Review-Offline-c084fc?style=flat-square&labelColor=111f36" alt="Offline review" />
+</p>
+
+<p>
+  <a href="#get-started">Get Started</a> ·
+  <a href="#preview">Preview</a> ·
+  <a href="#verified-scope">Verified Scope</a> ·
+  <a href="#developer-cli-reference">Developer &amp; CLI</a>
+</p>
+
+</div>
+
+---
+
+## Get Started
+
+### Already Using an AI Desktop Host (e.g., OpenAI Codex)
+
+Copy and send this single prompt to your AI assistant — no terminal, no manual cloning, no PATH setup required:
 
 ```text
-Install and verify this GitHub repo
-in the current project.
-MonoAska/live2d-prep-cubism
-
-Check for an existing installation.
-Preserve local edits. Put the full repo
-in your project skills directory.
-If you lack native skill support, use
-tools/live2d-prep-cubism
-and read SKILL.md directly.
-
-Use a Python 3.10+ virtual environment.
-Install Pillow 10+ and check that
-PIL.ImageCms imports successfully.
-Follow references/review.md to run
-scripts/studio.py demo and psd.
-Use a fresh project folder and verify
-review.html, a 16-layer sample.psd
-and sample.layers.json.
-
-Report the install path, how to use it,
-output paths and any failed or skipped
-steps. Keep the test local. Do not
-upload art, generate art or send jobs.
+Install the skill from https://github.com/MonoAska/live2d-prep-cubism, check that it works, and help me make a desktop pet from my character.
 ```
 
-### Start your own character
+After approving the host's install prompt, simply drop in your character image (a single front illustration is enough), an existing layered PSD, or a runtime model folder. Give feedback in plain language like *"make the eyes slightly smaller, keep the hair unchanged"* or *"revert only the eyes to the previous version."*
 
-Attach your illustration or turnaround and send this to your assistant. A front view is enough to begin.
+### Don't Have an AI Assistant Yet?
 
-```text
-Read SKILL.md in live2d-prep-cubism
-and follow it to review my art.
-Preserve the design. Ask which movements
-I want, then plan the first layer batch.
-If we need new artwork, ask which image
-agent I want or if I prefer manual work.
-Wait for my choice before packaging.
-```
+👉 Follow the one-page setup guide: **[Onboarding & Installation Guide](references/onboarding.md)** (official host download, one-time sign-in notes, and safe upgrade/uninstall guarantees that never delete your artwork).
 
-<details>
-<summary><strong>Manual installation and assistant shortcuts</strong></summary>
-
-Run this from your project root. Check for an existing installation first. For automatic discovery, replace the destination with your assistant's project folder from the table.
-
-```bash
-git clone https://github.com/MonoAska/live2d-prep-cubism.git tools/live2d-prep-cubism
-```
-
-| Assistant | Project folder | Start |
-|---|---|---|
-| Other assistants | e.g. `tools/live2d-prep-cubism` | Give the path to [SKILL.md](SKILL.md) and read references as needed |
-| [Antigravity](https://antigravity.google/docs/skills/) | `.agents/skills/live2d-prep-cubism` | `/live2d-prep-cubism` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/live2d-prep-cubism` | `/live2d-prep-cubism` |
-| Codex | `.agents/skills/live2d-prep-cubism` | `$live2d-prep-cubism` |
-
-Keep the whole folder together. [OpenAI metadata](agents/openai.yaml) is optional. Chat-only assistants can help with planning and prompts. Creating files requires a local command runner.
-
-If the assistant doesn't find the skill, reopen the project or ask it to read the installed `SKILL.md` directly. You can also [run the scripts yourself](#cli).
-
-</details>
+---
 
 ## Preview
 
-![The offline review page with the demo cat on the left and controls for poses, layer alignment and annotations on the right](assets/preview.png)
+<div align="center">
+  <img src="assets/preview.png" alt="Offline Layer Review Workbench showing the 16-layer built-in cat fixture" width="100%" />
+  <p><sub>Self-contained offline HTML Layer Review Workbench (<code>studio.py</code>) — same-scale A/B split wipe, pose switching, 1/10 px nudging, and red-box notes. Beginners can simply give natural-language feedback or annotated screenshots without exporting JSON. The built-in 16-layer cat fixture is only for self-checks or opt-in demos; if you share your own character art, the workflow starts directly with yours.</sub></p>
+</div>
 
-**Try moving the pendant one pixel to the right.** Open the demo's `review.html`, choose the pendant view (吊牌) and select `Badge`. Click the right arrow once. Switch to split view (分屏对比) and drag the divider to check the change.
+---
 
-| What to check | How to check it |
-|---|---|
-| Highlights visible through closed eyes | Zoom in and switch between the default pose (常态) and blink (眨眼). |
-| Gaps and white fringes | Toggle layers over light, dark, green or checkerboard backgrounds. |
-| A joint that looks slightly off | Drag the layer, then click an arrow for 1 px or Shift-click for 10 px. |
-| A fix to send back to your assistant | Draw a box, record a note and export the feedback JSON. |
+## How It Works
 
-The page runs offline and embeds all artwork, including hidden layers and the reference image. Check what you can share. **Export feedback before closing** to keep your edits. Ask the assistant to apply the approved changes to the scene file.
-
-## Workflow
-
-1. **Review the design.** Pick a front view. Use side and back views to check overlaps. Map each movement to the layers, canvas coordinates, drawing order and masks it needs.
-2. **Request missing artwork.** Choose a batch for an image agent that accepts reference images or individual prompts for manual work. The script builds a local ZIP. You decide where to send it.
-3. **Assemble and revise.** Check the transparent PNGs and align them on one canvas. Compare successive versions at the same zoom and save a review page for each round.
-4. **Hand off for rigging.** Export the layered PSD and `.layers.json`. Set up clipping in Cubism. When you're ready for motion, compare Cubism rigging with a custom runtime.
-
-[Art packets](references/packets.md) · [Scenes and review](references/review.md) · [Rigging options](references/routes.md) · Guides and review controls are in Chinese.
-
-## CLI
-
-Run these commands from the skill repository root with Python 3.10+ in an activated virtual environment. If you only need art packets, the Python standard library is enough.
-
-```bash
-python -m pip install "Pillow>=10"
-python -c "from PIL import ImageCms"
-python scripts/studio.py demo review-demo
-python scripts/studio.py psd review-demo/scene.json review-demo/sample.psd
+```mermaid
+flowchart LR
+    A["Image / Layered PSD / Runtime<br/>Auto-detect entry & progress.md"] --> B["Offline Assembly & Plain-Language Fixes<br/>Preserve identity · Per-part rollback"]
+    B --> C{"Your Goal"}
+    C -->|"Layered PSD only"| D1["RGB8 sRGB Layered PSD<br/>Stop when ready"]
+    C -->|"Animated preview / Pet"| D2["PSD2Live Auto-Rigging<br/>Verify eyes/mouth · Check bundle"]
+    D2 --> D3["Runtime Check & Pet Handoff<br/>5-level honest delivery status"]
+    C -->|"Manual Rig / Livestream"| D4["Cubism Rigging / Custom Engine<br/>or WebGL + OBS Branch"]
 ```
 
-Open `review-demo/review.html` in a browser. The same directory contains `sample.psd` and `sample.layers.json`. Choose fresh output names for another run.
+- **Start where you are.** Existing layered PSDs skip re-splitting. If you have a complete runtime package, the assistant checks its files using Python’s standard library and skips image generation, rigging and Pillow installation. Say *"continue"* to resume from `progress.md` without overwriting the originals.
+- **Beginner-First Guardrails**: Starts from a single front illustration without demanding 3-view turnarounds, tool picks, or JSON handoffs upfront. All edits go into new working copies; nothing is uploaded, billed, installed, or camera-enabled without explicit consent.
+- **Full Power Retained**: Includes **Dot** (*personal cloud agent inside GPT's Codex*) and manual batch packaging, offline HTML review, Cubism-ready PSD export, local PSD2Live MCP guidance, and opt-in Cubism / custom-engine / WebGL + OBS livestream branches.
+
+---
+
+## Verified Scope
+
+This skill separates five delivery levels (**Static Assembly / Animated Preview / Reopenable Project / Verified Runtime Package / Verified Desktop Pet**) and only claims what has actually been tested:
+
+| Capability | Status | Notes |
+|---|---|---|
+| Offline batch packets (Dot / Manual) & return QA | **Verified** | Python 3.10+ stdlib only, SHA-256 manifests, archive safety checks |
+| Offline HTML review workbench & RGB8 sRGB PSD export | **Verified** | Real `ImageCms` sRGB transform check, 8-bit PNG depth guard, full binary readback, Unicode/spaced paths |
+| Environment and runtime bundle checks (`doctor.py` / `check_delivery.py`) | **Basic checks passed** | Supply the `.model3.json` entry point. The validator checks references, filename case, path boundaries and file headers. Verify playback separately. |
+| Local PSD2Live import, eye and mouth corrections, and reopening | **Partially verified** | Tested blinks, mouth opening and head turns on two layered PSDs with PSD2Live 3.15.0 on Windows x64. See the [eye and mouth guide](references/psd2live.md#eye-mouth) for missing lashes, residual eye color or hidden mouth artwork. |
+| Standalone desktop pet player reopen & soak test | **Pending Real-Machine QA** | Delivers verified runtime packages and reopenable projects today; one-click offline desktop pet claims remain gated until player reopen & soak tests pass |
+
+---
+
+## Developer CLI Reference
 
 <details>
-<summary><strong>Build a review page and PSD from your own PNGs</strong></summary>
+<summary><strong>1. Manual Skill Installation &amp; Dependencies</strong></summary>
 
-Save this example as `scene.json`. Adjust the paths, dimensions and positions for your artwork. List layers back to front. `L` means the character's left, on screen right in an unmirrored front view.
+```bash
+# OpenAI Codex / Antigravity / Universal (.agents/skills)
+git clone https://github.com/MonoAska/live2d-prep-cubism.git .agents/skills/live2d-prep-cubism
+```
+
+- `packet.py`, `doctor.py`, and `check_delivery.py` use **Python 3.10+ stdlib only** (100% offline).
+- `studio.py` and `psd_writer.py` require **Pillow 10+ (with `ImageCms`)**:
+  ```bash
+  python -m pip install "Pillow>=10"
+  ```
+- OpenAI Codex includes [`agents/openai.yaml`](agents/openai.yaml) and also supports direct `$live2d-prep-cubism` invocation.
+
+</details>
+
+<details>
+<summary><strong>2. CLI Reference &amp; Unit Tests</strong></summary>
+
+| Command | Dependencies | Purpose |
+|---|---|---|
+| `python scripts/doctor.py <packet\|assembly\|rig\|delivery\|all> [--workdir DIR] [--json]` | Python 3.10+ stdlib | Read-only step-scoped dependency, writability & loopback MCP check |
+| `python scripts/studio.py demo <folder>` | Python 3.10+, Pillow 10+ | Build the 16-layer procedural cat fixture, `scene.json`, and offline `review.html` |
+| `python scripts/studio.py preview <scene.json> <out.html>` | Python 3.10+, Pillow 10+ | Build a single-file CSP-sandboxed offline review page with scene fingerprint |
+| `python scripts/studio.py psd <scene.json> <out.psd>` | Python 3.10+, Pillow 10+ | Export an RGB8 sRGB PSD v1 with binary readback verification + `.layers.json` |
+| `python scripts/packet.py <brief.json> <agent\|dot\|manual> <out.zip>` | Python 3.10+ stdlib | Build a batch ZIP for an image agent, Dot (personal cloud agent inside GPT's Codex), or manual prompts |
+| `python scripts/check_delivery.py <model3.json_or_dir> [--json]` | Python 3.10+ stdlib | Read-only check of `.model3.json` references, exact case, traversal & orphan `.moc3` |
+| `python -B -m unittest discover -s tests -v` | Python 3.10+ stdlib | Run unit tests for `doctor.py` and `check_delivery.py` |
+
+</details>
+
+<details>
+<summary><strong>3. Example <code>scene.json</code> &amp; <code>brief.json</code></strong></summary>
+
+**`scene.json` (Review Workbench & PSD Export)**
 
 ```json
 {
   "title": "Expression Fit v02",
   "size": [1000, 1200],
   "states": ["Default", "Closed"],
-  "views": {
-    "Face": [180, 80, 640, 650],
-    "Eyes": [290, 290, 420, 165]
-  },
+  "views": {"Face": [180, 80, 640, 650], "Eyes": [290, 290, 420, 165]},
   "layers": [
     {"id": "Face", "file": "parts/face.png", "x": 200, "y": 100},
     {"id": "White_L", "file": "parts/white.png", "x": 530, "y": 330, "states": ["Default"]},
@@ -131,17 +162,7 @@ Save this example as `scene.json`. Adjust the paths, dimensions and positions fo
 }
 ```
 
-```bash
-python scripts/studio.py preview scene.json review-v02.html
-python scripts/studio.py psd scene.json character-v02.psd
-```
-
-</details>
-
-<details>
-<summary><strong>Prepare an image agent or manual art packet</strong></summary>
-
-Save this example as `brief.json` and place the reference images next to it. Pick one command for your preferred workflow.
+**`brief.json` (Dot / Manual Batch Packets)**
 
 ```json
 {
@@ -164,33 +185,52 @@ Save this example as `brief.json` and place the reference images next to it. Pic
 }
 ```
 
-```bash
-# Generic image agent with per-item instructions and return rules
-python scripts/packet.py brief.json agent Face_01_r1_agent.zip
-
-# Legacy Dot workflow, same delivery rules as agent
-python scripts/packet.py brief.json dot Face_01_r1_dot.zip
-
-# Manual mode puts a copyable visual prompt for each layer in prompts/.
-python scripts/packet.py brief.json manual Face_01_r1_manual.zip
-```
-
-Fixed instructions are in Chinese. All ZIPs include `START_HERE.txt`, `refs/` and a `manifest.json` with SHA-256 hashes.
-
 </details>
 
 <details>
-<summary><strong>Input requirements, file limits and verification</strong></summary>
+<summary><strong>4. Project Structure &amp; Boundaries</strong></summary>
 
-- **Layers.** IDs start with a letter and contain up to 31 ASCII letters, digits or underscores. They must be unique even when case is ignored. Use transparent PNGs, preferably 8-bit RGBA. LA and indexed PNGs with transparency also work. The optional reference can be an RGB PNG at full canvas size.
-- **Color.** The loader checks PNG bit depth, rejects 16-bit inputs and tests embedded ICC profiles with ImageCms. Prepare all artwork in sRGB.
-- **Output.** The writer uses uncompressed PSD v1 with RGB 8-bit sRGB pixel layers and normal blending. The canvas limit is 30,000 px per side and 80 million pixels total. Split large projects before they approach 2 GB.
-- **Readback.** The writer checks the header, section lengths, layer records, channel pixels and merged preview length. If the layer map fails to write, check for an existing PSD and retry with a fresh name. Confirm the result by importing, saving and reopening it in Cubism.
+```text
+live2d-prep-cubism/
+├── SKILL.md                 # Main agent workflow (beginner shortest path + 5-level delivery)
+├── agents/openai.yaml       # Codex skill metadata
+├── references/
+│   ├── onboarding.md        # One-page install, no-host setup & safe uninstall guide
+│   ├── recovery.md          # Entrypoint detection, progress.md schema, partial rollback & recovery
+│   ├── packets.md           # Dot (Codex cloud agent) vs. manual batching & return QA
+│   ├── review.md            # scene.json spec, plain-language review loop & PSD limits
+│   ├── psd2live.md          # Local PSD2Live MCP handshake, known 3.15.0 caveats & checks
+│   ├── desktop.md           # Desktop pet player criteria, reopen verification & fallback
+│   └── routes.md            # PSD2Live / Cubism / Custom Engine / Livestream branches
+├── scripts/
+│   ├── doctor.py            # Read-only step-scoped environment check (stdlib only)
+│   ├── check_delivery.py    # Read-only runtime bundle validator (stdlib only)
+│   ├── studio.py            # Asset validator, offline HTML builder & PSD CLI
+│   ├── psd_writer.py        # Flat RGBA PSD v1 writer with sRGB ICC & binary readback
+│   ├── packet.py            # Offline Dot / manual ZIP packet generator
+│   └── fixture.py           # Zero-asset 16-layer geometric cat demo generator
+├── tests/
+│   ├── test_doctor.py       # Unit tests for doctor.py
+│   └── test_delivery.py     # Unit tests for check_delivery.py
+├── assets/
+│   ├── review.html          # CSP-sandboxed offline review workbench template
+│   ├── banner.svg           # Repository hero banner
+│   └── preview.png          # Review workbench screenshot
+├── README.md                # English landing page
+├── README_zh.md             # Chinese landing page
+└── LICENSE                  # MIT License
+```
+
+- **Privacy & Format Limits**: Local review HTML embeds all layers (including hidden ones) — do not share it publicly by default. The PSD v1 writer enforces max edge `30,000 px`, max canvas `80,000,000 px`, and `< 2 GB` output (split by framing rather than downscaling artwork). This repository ships zero third-party installers, model weights, tokens, or private character art.
 
 </details>
 
-## Before importing into Cubism
+---
 
-The review page simulates `clip` masks. The PSD keeps each layer intact, so an iris may extend past the eye on import. Follow the layer map to assign the matching eye white as its clipping source. Deformers, keyforms, physics and face tracking belong to the rigging stage.
+## License and acknowledgments
 
-[MIT license](LICENSE) · [Skill instructions](SKILL.md) · [Report an issue](https://github.com/MonoAska/live2d-prep-cubism/issues)
+This skill's code and documentation use the [MIT License](LICENSE).
+
+Thanks to [tsunehimatoi and the PSD2Live contributors](https://github.com/tsunehimatoi/psd2live). The AI assistant connects to a separately installed copy of PSD2Live over local MCP for automatic rigging, pose previews and model export. This repository does not bundle PSD2Live source code, executables or runtime libraries.
+
+The [PSD2Live 3.15.0 licensing notes](https://github.com/tsunehimatoi/psd2live/blob/v3.15.0/README.md#许可) list GPL-3.0 for the application and MIT for selected modules, including the p2lrt runtime. Before redistributing components, check their licenses and [third-party notices](https://github.com/tsunehimatoi/psd2live/blob/v3.15.0/THIRD_PARTY_NOTICES.md) for the version you use. Official Live2D SDKs and runtimes have their own license terms.
