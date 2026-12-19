@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="live2d-prep-cubism banner" width="100%" />
+<img src="assets/oc-cover.jpg" alt="Live2D Prep — a silver-haired OC with keyhole pupils that echo her heart-shaped locket" width="100%" />
 
 </div>
 
@@ -16,11 +16,21 @@
 
 你只需要决定她是不是你喜欢的样子。
 
+## 从角色参考图到高精度立绘
+
+**想让她的眼睛更有辨识度，又不想改变她的神情？** 这个 Skill 会引导 AI 保留你喜欢的特征，让你对比不同设计，再把选中的细节做进分层立绘。
+
+![初始参考与分层定稿对比。Original reference, layered artwork and close-ups of the eyes and locket.](assets/oc-design.jpg)
+
+这位 OC 试过两种锁孔形瞳孔，最终选了更柔和的一款，和胸前的心形锁相呼应。经过多轮选稿和精修，定稿为 **3258 × 4344 像素、104 层的 PSD**。[看看她的六种表情 ↓](#preview)
+
 > 自动绑定使用单独安装的 [PSD2Live](https://github.com/tsunehimatoi/psd2live)。桌面展示还需要兼容的播放器，一键启动和长时间运行仍在测试中。[查看中文上手指南](README_zh.md#立刻开始)
 
 ## Bring your OC to life
 
 Share a character image and tell your AI assistant what you have in mind. It will guide you through separating the artwork into layers, rigging your character, and adjusting how she moves. You can start without drawing, modeling, or Live2D experience. You decide when she looks right.
+
+**From reference to layered illustration.** The artist compared two pupil designs and chose the softer keyhole shape to echo the heart-shaped locket. After several rounds of feedback on the eyes, shoulders and skirt, the finished PSD measured **3258 × 4344 pixels across 104 layers**. [See six expressions ↓](#preview)
 
 Automatic rigging uses a separate installation of [PSD2Live](https://github.com/tsunehimatoi/psd2live). Desktop display requires a compatible player. One-click launch and long sessions are still under test.
 
@@ -69,10 +79,21 @@ After approving the host's install prompt, simply drop in your character image (
 
 ## Preview
 
+### Six expressions from the same layered illustration
+
+![Neutral, smiling, laughing, surprised, angry and sad expressions](assets/oc-expressions.png)
+
+Watch how the eyelids, brows and mouth change together from a small smile to a laugh. These stills come from a browser-based preview of the layers before rigging.
+
+<details>
+<summary>Explore the offline layer review tool with the built-in cat example</summary>
+
 <div align="center">
   <img src="assets/preview.png" alt="Offline Layer Review Workbench showing the 16-layer built-in cat fixture" width="100%" />
   <p><sub>Self-contained offline HTML Layer Review Workbench (<code>studio.py</code>) — same-scale A/B split wipe, pose switching, 1/10 px nudging, and red-box notes. Beginners can simply give natural-language feedback or annotated screenshots without exporting JSON. The built-in 16-layer cat fixture is only for self-checks or opt-in demos; if you share your own character art, the workflow starts directly with yours.</sub></p>
 </div>
+
+</details>
 
 ---
 
@@ -214,7 +235,8 @@ live2d-prep-cubism/
 │   └── test_delivery.py     # Unit tests for check_delivery.py
 ├── assets/
 │   ├── review.html          # CSP-sandboxed offline review workbench template
-│   ├── banner.svg           # Repository hero banner
+│   ├── oc-*                 # Character cover, design comparison and expressions
+│   ├── banner.svg           # Original cat banner
 │   └── preview.png          # Review workbench screenshot
 ├── README.md                # English landing page
 ├── README_zh.md             # Chinese landing page
@@ -230,6 +252,8 @@ live2d-prep-cubism/
 ## License and acknowledgments
 
 This skill's code and documentation use the [MIT License](LICENSE).
+
+**Character artwork is for display only.** The author reserves the rights to the character design and illustrations in `assets/oc-*`. The MIT license does not cover this artwork. Please contact the author before reusing it.
 
 Thanks to [tsunehimatoi and the PSD2Live contributors](https://github.com/tsunehimatoi/psd2live). The AI assistant connects to a separately installed copy of PSD2Live over local MCP for automatic rigging, pose previews and model export. This repository does not bundle PSD2Live source code, executables or runtime libraries.
 

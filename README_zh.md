@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="live2d-prep-cubism banner" width="100%" />
+<img src="assets/oc-cover.jpg" alt="Live2D Prep 角色设计、分层立绘与表情预览。银紫长发少女的锁孔形瞳孔呼应胸前的心形锁。" width="100%" />
 
 </div>
 
@@ -15,6 +15,16 @@
 **从来没有使用过 Live2D？也没关系。**
 
 你只需要决定她是不是你喜欢的样子。
+
+## 从角色参考图到高精度立绘
+
+**想让她的眼睛更有辨识度，又不想改变她的神情？** 你可以让 AI 先试几种画法。这个 Skill 会引导 AI 保留你喜欢的特征，把不同方案并排给你看，再把你选中的细节做进分层立绘。
+
+![左侧为初始参考，中间为分层定稿，右侧放大对比原稿眼睛、锁孔形瞳孔和心形锁](assets/oc-design.jpg)
+
+这位 OC 保留了原稿的银紫长发、玫瑰发饰和黑红裙装。我们试了两种锁孔造型，最后选了轮廓更柔和的一款，让红瞳和胸前的心形锁有了呼应。肩线和裙摆也经过几轮微调。
+
+**定稿为 3258 × 4344 像素、104 层的 PSD。** 这是作者和 AI 多轮选稿、精修的成果。[看看她的六种表情 ↓](#效果预览)
 
 > 从单张图开始，AI 会先带你看局部试装效果。自动绑定使用单独安装的 [PSD2Live](https://github.com/tsunehimatoi/psd2live)。桌面展示还需要兼容的播放器，一键启动和长时间运行仍在测试中。
 
@@ -63,10 +73,21 @@
 
 ## 效果预览
 
+### 同一份分层立绘，六种表情
+
+![常态、微笑、开怀、惊讶、生气和委屈六种表情](assets/oc-expressions.png)
+
+看看从微笑到开怀时，眼睑、眉毛和嘴形怎样一起变化。这组画面来自浏览器里的分层试演，用来在正式绑定前检查表情。
+
+<details>
+<summary>查看离线图层审阅台（内置小猫示例）</summary>
+
 <div align="center">
   <img src="assets/preview.png" alt="离线图层审阅台演示界面，展示内置 16 层示例猫" width="100%" />
   <p><sub>离线单文件图层审阅台（<code>studio.py</code>）：支持同尺度 A/B 分屏对照、姿态切换、1/10 px 微调与红框批注。新手也可以直接用自然语言或圈注截图提出修改，不强制导出 JSON。内置 16 层示例猫仅用于自检或主动体验，有角色图时会直接从你的图开始。</sub></p>
 </div>
+
+</details>
 
 ---
 
@@ -208,7 +229,8 @@ live2d-prep-cubism/
 │   └── test_delivery.py     # check_delivery.py 单元测试
 ├── assets/
 │   ├── review.html          # 受 CSP 保护的离线图层审阅台模板
-│   ├── banner.svg           # 仓库顶部 Banner
+│   ├── oc-*                 # 角色封面、设计对比和表情预览
+│   ├── banner.svg           # 原版小猫横幅
 │   └── preview.png          # 审阅台演示截图
 ├── README.md                # 英文首页
 ├── README_zh.md             # 中文首页
@@ -224,6 +246,8 @@ live2d-prep-cubism/
 ## 开源协议与致谢
 
 本 Skill 的代码和文档采用 [MIT 许可](LICENSE)。
+
+**角色作品仅供展示。** `assets/oc-*` 中的 OC 设计与插画由作者保留权利，不在上述 MIT 许可范围内。如需另行使用，请先联系作者。
 
 感谢 [tsunehimatoi 和 PSD2Live 贡献者](https://github.com/tsunehimatoi/psd2live)。AI 助手通过本机 MCP 接口调用 PSD2Live 完成自动绑定、姿态预览和模型导出。PSD2Live 需单独安装，本仓库未捆绑其源码、程序或运行库。
 
