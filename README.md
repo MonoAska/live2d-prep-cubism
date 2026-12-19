@@ -22,7 +22,7 @@
 
 ![初始参考与分层定稿对比。Original reference, layered artwork and close-ups of the eyes and locket.](assets/oc-design.jpg)
 
-这位 OC 试过两种锁孔形瞳孔，最终选了更柔和的一款，和胸前的心形锁相呼应。经过多轮选稿和精修，定稿为 **3258 × 4344 像素、104 层的 PSD**。[看看她的六种表情 ↓](#preview)
+这位 OC 试过两种锁孔形瞳孔，最终选了更柔和的一款，和胸前的心形锁相呼应。经过多轮选稿和精修，定稿为 **3258 × 4344 像素、104 层的 PSD**。[看看她转头和变换表情 ↓](#preview)
 
 > 自动绑定使用单独安装的 [PSD2Live](https://github.com/tsunehimatoi/psd2live)。桌面展示还需要兼容的播放器，一键启动和长时间运行仍在测试中。[查看中文上手指南](README_zh.md#立刻开始)
 
@@ -30,7 +30,7 @@
 
 Share a character image and tell your AI assistant what you have in mind. It will guide you through separating the artwork into layers, rigging your character, and adjusting how she moves. You can start without drawing, modeling, or Live2D experience. You decide when she looks right.
 
-**From reference to layered illustration.** The artist compared two pupil designs and chose the softer keyhole shape to echo the heart-shaped locket. After several rounds of feedback on the eyes, shoulders and skirt, the finished PSD measured **3258 × 4344 pixels across 104 layers**. [See six expressions ↓](#preview)
+**From reference to layered illustration.** The artist compared two pupil designs and chose the softer keyhole shape to echo the heart-shaped locket. After several rounds of feedback on the eyes, shoulders and skirt, the finished PSD measured **3258 × 4344 pixels across 104 layers**. [See nine head poses and six expressions ↓](#preview)
 
 Automatic rigging uses a separate installation of [PSD2Live](https://github.com/tsunehimatoi/psd2live). Desktop display requires a compatible player. One-click launch and long sessions are still under test.
 
@@ -78,6 +78,14 @@ After approving the host's install prompt, simply drop in your character image (
 ---
 
 ## Preview
+
+### Nine head poses rendered in PSD2Live
+
+With layered art ready, ask your assistant to show you the character turning her head. We recommend [PSD2Live](https://github.com/tsunehimatoi/psd2live) for local rigging and pose previews. Check the shape of the face and eyes from each angle before choosing what to refine.
+
+![Nine head poses from the PSD2Live project, arranged from the viewer's perspective with the front view in the center](assets/oc-head-turns.jpg)
+
+We rendered these stills in PSD2Live 3.15.0 after correcting the eye and mouth rig. The camera stayed fixed, with X at ±22 and Y at ±15 around neutral. Physics and desktop playback were outside this test. [Pose preview guide](references/psd2live.md#head-turns)
 
 ### Six expressions from the same layered illustration
 
