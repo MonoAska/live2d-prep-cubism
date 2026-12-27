@@ -4,6 +4,7 @@ import json
 import os
 import re
 import sys
+import zlib
 from pathlib import Path
 
 
@@ -62,43 +63,114 @@ def check_json_file(path: Path, label: str):
     return (data, None)
 
 
+def valid_png(path: Path):
+    """Check chunk framing and CRCs without loading decoded textures into memory."""
+    with path.open('rb') as f:
+        if f.read(8) != PNG_SIG:
+            return False
+        header = pixels = False
+        while True:
+            raw = f.read(8)
+            if len(raw) != 8:
+                return False
+            size, kind = int.from_bytes(raw[:4], 'big'), raw[4:]
+            if not header:
+                if kind != b'IHDR' or size != 13:
+                    return False
+            elif kind == b'IHDR':
+                return False
+            crc = zlib.crc32(kind)
+            remaining = size
+            while remaining:
+                buf = f.read(min(remaining, 65536))
+                if not buf:
+                    return False
+                if kind == b'IHDR':
+                    if len(buf) != 13 or not int.from_bytes(buf[:4], 'big') or not int.from_bytes(buf[4:8], 'big'):
+                        return False
+                    header = True
+                crc = zlib.crc32(buf, crc)
+                remaining -= len(buf)
+            if f.read(4) != crc.to_bytes(4, 'big'):
+                return False
+            if kind == b'IDAT' and size:
+                pixels = True
+            if kind == b'IEND':
+                return size == 0 and pixels
+
+
 def locate_model_json(target: Path):
+    """Resolve the chosen model, including a ZIP's common wrapper folders."""
     if not target.exists():
         return (None, [f'MISSING_TARGET: {target}'])
-    if target.is_file():
+    moc = target.is_file() and target.suffix.lower() == '.moc3'
+    if target.is_file() and not moc:
         if target.name.lower().endswith('.model3.json'):
-            return (target, [])
-        if target.suffix.lower() == '.moc3':
-            candidates = sorted(p for p in target.parent.iterdir()
-                                if p.is_file() and p.name.lower().endswith('.model3.json'))
-            if len(candidates) == 1:
-                return (candidates[0], [])
-            if len(candidates) > 1:
-                for c in candidates:
-                    data, err = check_json_file(c, c.name)
-                    if not err and isinstance(data.get('FileReferences'), dict):
-                        if Path(str(data['FileReferences'].get('Moc', ''))).name == target.name:
-                            return (c, [])
-                return (None, [f'AMBIGUOUS_MODEL_JSON: multiple .model3.json files next to {target.name}'])
-            return (None, ['ORPHAN_MOC3: found standalone .moc3 without matching .model3.json; 请把整个模型文件夹拖进来'])
+            return (target.resolve(), [])
         return (None, [f'UNSUPPORTED_TARGET: expected .model3.json, .moc3, or model folder ({target.name})'])
 
-    candidates = sorted(p for p in target.iterdir()
-                        if p.is_file() and p.name.lower().endswith('.model3.json'))
+    root = (target.parent if moc else target).resolve()
+    folders, candidates, mocs = [(root, 0)], [], []
+    for folder, depth in folders:
+        for p in folder.iterdir():
+            if p.is_symlink() or p.name.startswith('.') or p.name == '__MACOSX':
+                continue
+            if p.is_dir() and not moc and depth < 2 and p.resolve() == p:
+                if len(folders) >= 256:
+                    return (None, ['SEARCH_LIMIT: choose a specific model folder'])
+                folders.append((p, depth + 1))
+            elif p.is_file() and p.name.lower().endswith('.model3.json'):
+                if moc:
+                    data, err = check_json_file(p, p.name)
+                    refs = data.get('FileReferences') if not err else None
+                    if not isinstance(refs, dict):
+                        continue
+                    linked, err = resolve_safe_exact(root, refs.get('Moc'), 'Moc')
+                    if err or linked != target.resolve():
+                        continue
+                candidates.append(p)
+            elif p.is_file() and p.suffix.lower() == '.moc3':
+                mocs.append(p)
     if len(candidates) == 1:
         return (candidates[0], [])
-    if len(candidates) > 1:
-        names = ', '.join(p.name for p in candidates)
-        return (None, [f'AMBIGUOUS_MODEL_JSON: found multiple model entries ({names})'])
-    mocs = sorted(p.name for p in target.iterdir() if p.is_file() and p.suffix.lower() == '.moc3')
-    if mocs:
-        return (None, [f'ORPHAN_MOC3: found {", ".join(mocs)} without .model3.json; 请把整个模型文件夹拖进来'])
+    if candidates:
+        names = ', '.join(str(p.relative_to(root)) for p in sorted(candidates))
+        return (None, [f'AMBIGUOUS_MODEL_JSON: multiple matching model entries ({names})'])
+    if moc or mocs:
+        return (None, ['ORPHAN_MOC3: no matching .model3.json; 请把整个模型文件夹拖进来'])
     return (None, [f'MISSING_MODEL_JSON: no .model3.json found in {target}'])
 
 
+def next_step(errors):
+    if not errors:
+        return '模型文件初检通过。请保留整个文件夹，实际显示效果还需在播放器中确认。'
+    error = errors[0]
+    if 'AMBIGUOUS_MODEL_JSON' in error:
+        return '找到多个模型入口。请按角色名或版本选一个，再检查对应的 .model3.json。'
+    if 'CASE_MISMATCH' in error:
+        return '文件名大小写与清单不一致。请在副本中核对并修正后再检查。'
+    if 'PATH_TRAVERSAL' in error:
+        return '有引用指向模型目录之外。请换用文件齐全、来源可信的本地模型包。'
+    if 'INVALID_PNG' in error or 'INVALID_MOC3_HEADER' in error or 'INVALID_JSON' in error:
+        return '文件可能没有下载完整或格式有误。请从原始压缩包重新解压到新目录，或重新导出。'
+    if 'READ_ERROR' in error:
+        return '无法读取模型文件。请确认文件已下载到本机且有读取权限。'
+    if 'MISSING_FILE' in error or 'MISSING_TEXTURES' in error:
+        return '模型缺少配套文件。请保留原目录结构，补齐缺失项后再检查。'
+    return '请提供完整的模型文件夹或其中的 .model3.json。若是压缩包，请先解压到独立目录。'
+
+
 def validate_target(target: Path):
-    model_path, locate_errors = locate_model_json(target)
-    result = {
+    try:
+        result = _validate_target(target)
+    except (OSError, RuntimeError, ValueError) as exc:
+        result = _empty_result(None, [f'READ_ERROR: {exc}'])
+    result['hint'] = next_step(result['errors'])
+    return result
+
+
+def _empty_result(model_path, locate_errors):
+    return {
         'ok': False,
         'model_json': str(model_path.resolve()) if model_path else None,
         'moc3_version': None,
@@ -111,6 +183,11 @@ def validate_target(target: Path):
         'errors': list(locate_errors),
         'warnings': [],
     }
+
+
+def _validate_target(target):
+    model_path, errors = locate_model_json(target)
+    result = _empty_result(model_path, errors)
     if not model_path:
         return result
 
@@ -133,8 +210,9 @@ def validate_target(target: Path):
     if moc_err:
         result['errors'].append(moc_err)
     else:
-        head = moc_path.read_bytes()[:8]
-        if len(head) < 5 or head[:4] != b'MOC3':
+        with moc_path.open('rb') as f:
+            head = f.read(8)
+        if len(head) < 8 or head[:4] != b'MOC3' or head[4] == 0:
             result['errors'].append(f'Moc: INVALID_MOC3_HEADER ({moc_path.name})')
         else:
             result['moc3_version'] = head[4]
@@ -150,8 +228,7 @@ def validate_target(target: Path):
             if terr:
                 result['errors'].append(terr)
                 continue
-            head = tpath.read_bytes()[:8]
-            if head != PNG_SIG:
+            if not valid_png(tpath):
                 result['errors'].append(f'Textures[{idx}]: INVALID_PNG ({tex})')
             else:
                 valid_tex += 1
@@ -241,7 +318,8 @@ def main():
 
     res = validate_target(args.target)
     if args.as_json:
-        print(json.dumps(res, ensure_ascii=False, indent=2))
+        # ASCII escapes keep piped JSON readable across Windows code pages.
+        print(json.dumps(res, ensure_ascii=True, indent=2))
     else:
         status = 'PASS' if res['ok'] else 'FAIL'
         print(f'[{status}] {res["model_json"] or args.target}')
@@ -255,6 +333,7 @@ def main():
             print(f'  ! warning: {w}')
         for e in res['errors']:
             print(f'  x error: {e}')
+        print('  ' + res['hint'])
     raise SystemExit(0 if res['ok'] else 1)
 
 

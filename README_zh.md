@@ -4,6 +4,8 @@
 
 </div>
 
+[English](README.md#get-started) · [立刻开始](#立刻开始) · [效果预览](#效果预览)
+
 # 让你的 OC 活起来
 
 只需要一张角色图片，告诉 AI 你想要什么。
@@ -16,6 +18,22 @@
 
 你只需要决定她是不是你喜欢的样子。
 
+## 立刻开始
+
+把这段话复制给能使用本地文件和技能的 AI 助手，例如 Codex。
+
+```text
+请从这个仓库的根目录安装 live2d-prep-cubism 技能
+https://github.com/MonoAska/live2d-prep-cubism
+确认能用后，带我用自己的角色做桌宠。
+```
+
+**已经装好了？** 直接发图，说「先看看她眨眼的样子，发型别改」。有分层稿就给 PSD，有模型就给完整文件夹。下次在同一个作品目录里说「继续」即可。
+
+[还没有 AI 助手？](references/onboarding.md) · [先试小猫，不用安装](assets/demo.html) · [查看转头与表情](#效果预览)
+
+> 小猫示例在 GitHub 文件页点右上角的下载按钮，双击下载的 HTML 即可试用。制作自己的角色还取决于助手的绘图能力。自动绑定推荐单独安装的 [PSD2Live](https://github.com/tsunehimatoi/psd2live)，桌宠需要兼容播放器，一键复开仍在测试中。
+
 ## 从角色参考图到高精度立绘
 
 **想让她的眼睛更有辨识度，又不想改变她的神情？** 你可以让 AI 先试几种画法。这个 Skill 会引导 AI 保留你喜欢的特征，把不同方案并排给你看，再把你选中的细节做进分层立绘。
@@ -26,14 +44,7 @@
 
 **定稿为 3258 × 4344 像素、104 层的 PSD。** 这是作者和 AI 多轮选稿、精修的成果。[看看她转头和变换表情 ↓](#效果预览)
 
-> 从单张图开始，AI 会先带你看局部试装效果。自动绑定使用单独安装的 [PSD2Live](https://github.com/tsunehimatoi/psd2live)。桌面展示还需要兼容的播放器，一键启动和长时间运行仍在测试中。
-
 <div align="center">
-
-<p>
-  <a href="README.md">English</a> ·
-  <a href="README_zh.md"><strong>简体中文</strong></a>
-</p>
 
 <p>
   <a href="https://github.com/MonoAska/live2d-prep-cubism/stargazers"><img src="https://img.shields.io/github/stars/MonoAska/live2d-prep-cubism?style=flat-square&color=80ebcf&labelColor=111f36" alt="GitHub Stars" /></a>
@@ -50,24 +61,6 @@
 </p>
 
 </div>
-
----
-
-## 立刻开始
-
-### 已有 AI 桌面助手（如 OpenAI Codex）
-
-直接复制下面这句话发给你的 AI 助手，不需要打开命令行，也不用手动配路径：
-
-```text
-请从 https://github.com/MonoAska/live2d-prep-cubism 安装这个技能，检查能否使用，然后带我做一只桌宠。
-```
-
-按提示确认安装后，直接把你的角色图片（只有一张正面图也可以）、分层 PSD 或现有模型文件夹发给它即可。想局部修改时直接说“眼睛小一点，头发别变”或“恢复上一版眼睛，其他都保留”。
-
-### 还没有 AI 助手？
-
-👉 查看一页式入门：[首次上手与安装指南](references/onboarding.md)（含官方宿主下载、一次性登录提示，以及重复安装/卸载不删作品说明）。
 
 ---
 
@@ -92,7 +85,7 @@
 
 <div align="center">
   <img src="assets/preview.png" alt="离线图层审阅台演示界面，展示内置 16 层示例猫" width="100%" />
-  <p><sub>离线单文件图层审阅台（<code>studio.py</code>）：支持同尺度 A/B 分屏对照、姿态切换、1/10 px 微调与红框批注。新手也可以直接用自然语言或圈注截图提出修改，不强制导出 JSON。内置 16 层示例猫仅用于自检或主动体验，有角色图时会直接从你的图开始。</sub></p>
+  <p><sub>打开<a href="assets/demo.html">离线小猫示例</a>，点「眨眼」切换表情。可直接写意见，点击「复制意见」后粘贴给助手。想精细调整时再展开「微调图层」。</sub></p>
 </div>
 
 </details>
@@ -101,33 +94,26 @@
 
 ## 工作方式
 
-```mermaid
-flowchart LR
-    A["给图 / 分层 PSD / 现成模型<br/>自动识别起点与续做记录"] --> B["离线试装与自然语言精修<br/>保留原画特征 · 支持按件回退"]
-    B --> C{"交付目标"}
-    C -->|"只要分层稿"| D1["RGB8 sRGB 分层 PSD<br/>完成即停"]
-    C -->|"动态预览 / 桌宠"| D2["PSD2Live 自动绑定<br/>复核眼口分类 · 导出校验"]
-    D2 --> D3["运行包校验与桌宠交付<br/>区分五级实测结论"]
-    C -->|"手工精修 / 直播"| D4["Cubism 建模 / 自研引擎<br/>或 WebGL + OBS 分支"]
-```
+| 你的起点 | 助手先做什么 |
+|---|---|
+| 一张图或一段描述 | 先确定角色特征，能拆件时先做脸部小样。看不清或被挡住的地方会单独指出。 |
+| 分层画稿或工程 | 检查已有图层，复用你选过的版本。只要画稿就停在 PSD，要看动作再绑定。 |
+| 已有模型 | 查找匹配的模型入口，检查贴图和引用，再看本机能否播放。 |
+| 想继续改 | 告诉助手「眼睛换回上一版，衣服保留」，查看同尺度对照。 |
 
-- **自动选最短路径**：已有分层 PSD 不重新拆图，已有完整运行包直接体检交付；新会话说“继续”即可按 `progress.md` 接上，不重复扣费、不改写原件。
-- **按需展开复杂度**：只有正面图就能开工，默认不追问三视图、执行方式或技术路线；所有改动落在独立工作副本，未经授权不上传角色、不装软件、不开摄像头。
-- **保留原有完整能力**：支持 **Dot**（GPT 的 Codex 内的个人云端智能体）与手操双轨发包、离线 HTML 审阅、Cubism 分层 PSD 导出、PSD2Live 本机 MCP 接入与 WebGL / OBS 直播分支。
+原件和选版保留在作品目录。需要另发素材、付费、安装软件或启用摄像头时，助手会先说明并征得同意。只想在本地处理时，先确认助手能在本机看图。另有[批量补绘](references/packets.md)、[手工建模和直播](references/routes.md)等可选流程。
 
 ---
 
 ## 当前已验证范围
 
-本技能严格区分五级交付结论（**静态试装 / 动态预览 / 可重开工程 / 已验证运行包 / 已验证桌宠**），未实机通过的环节如实标注：
-
 | 环节 | 当前状态 | 说明 |
 |---|---|---|
-| 离线发包（Dot / 手操）与回稿校验 | **已验证** | 仅需 Python 3.10+ 标准库，含 SHA-256 清单与路径安全校验 |
-| 离线 HTML 审阅台与 RGB8 sRGB PSD 导出 | **已验证** | 含真实 sRGB ICC 色彩变换校验、8 位深检查与全段二进制回读，支持中文与带空格路径 |
-| 只读环境自检与运行包体检（`doctor.py` / `check_delivery.py`） | **基础检查通过** | 请指定 `.model3.json` 入口。检查文件引用、大小写、路径范围和文件头，实际显示效果需在播放器中验证。 |
+| 离线发包 | **已验证** | 生成本地 ZIP、核对清单与完整性。发送、生成图片和回稿验收另行确认。 |
+| 离线 HTML 审阅台与 RGB8 sRGB PSD 导出 | **已验证** | 含 sRGB ICC 色彩变换校验、8 位深检查和图层通道回读，支持中文与带空格路径 |
+| 只读环境自检与运行包体检（`doctor.py` / `check_delivery.py`） | **基础检查通过** | 给出模型文件夹或具体入口。检查引用、大小写、路径范围、模型文件头和 PNG 数据块。实际显示效果需在播放器中验证。 |
 | PSD2Live 本机导入、眼口纠偏与工程复开 | **部分验证** | 在 Windows x64 和 PSD2Live 3.15.0 上用两份分层 PSD 测过眨眼、张口和转头。遇到闭眼残色或口腔隐藏时，按[眼口绑定纠偏指南](references/psd2live.md#eye-mouth)复核。 |
-| 本机桌宠播放器一键复开与长时运行 | **待实机验证** | 当前先交付已验证运行包与可重开工程，完成播放器复开与稳定性验收后再启用“已验证桌宠”承诺 |
+| 本机桌宠播放器一键复开与长时运行 | **待实机验证** | 文件检查和工程预览无法证明桌宠能独立复开。请以本机试播结果为准。 |
 
 ---
 
@@ -137,16 +123,16 @@ flowchart LR
 <summary><strong>1. 手动安装技能与环境依赖</strong></summary>
 
 ```bash
-# 克隆到 Codex / Antigravity / 通用项目技能目录
+# Codex 项目级安装
 git clone https://github.com/MonoAska/live2d-prep-cubism.git .agents/skills/live2d-prep-cubism
 ```
 
-- `packet.py`、`doctor.py`、`check_delivery.py` 仅依赖 **Python 3.10+ 标准库**，零联网。
+- `packet.py`、`doctor.py`、`check_delivery.py` 仅依赖 **Python 3.10+ 标准库**，不访问外部网络。
 - `studio.py` 与 `psd_writer.py` 需要 **Pillow 10+（含 ImageCms）**：
   ```bash
   python -m pip install "Pillow>=10"
   ```
-- OpenAI Codex 内置 [`agents/openai.yaml`](agents/openai.yaml)，也可用 `$live2d-prep-cubism` 直接调用。
+- 本技能附带 [`agents/openai.yaml`](agents/openai.yaml)，也可用 `$live2d-prep-cubism` 直接调用。
 
 </details>
 
@@ -158,10 +144,10 @@ git clone https://github.com/MonoAska/live2d-prep-cubism.git .agents/skills/live
 | `python scripts/doctor.py <packet\|assembly\|rig\|delivery\|all> [--workdir DIR] [--json]` | Python 3.10+ 标准库 | 只读按步骤检查本机依赖、目录可写性与回环 MCP 端口 |
 | `python scripts/studio.py demo <目录>` | Python 3.10+, Pillow 10+ | 生成 16 层示例猫、`scene.json` 与离线 `review.html` |
 | `python scripts/studio.py preview <scene.json> <输出.html>` | Python 3.10+, Pillow 10+ | 生成带场景指纹的离线单文件审阅页 |
-| `python scripts/studio.py psd <scene.json> <输出.psd>` | Python 3.10+, Pillow 10+ | 导出带全段二进制回读的 RGB8 sRGB PSD v1 与 `.layers.json` |
+| `python scripts/studio.py psd <scene.json> <输出.psd>` | Python 3.10+, Pillow 10+ | 导出带图层通道回读的 RGB8 sRGB PSD v1 与 `.layers.json` |
 | `python scripts/packet.py <brief.json> <agent\|dot\|manual> <输出.zip>` | Python 3.10+ 标准库 | 生成生图助手、Dot（Codex 个人云端智能体）或手操提示词包 |
-| `python scripts/check_delivery.py <model3.json或目录> [--json]` | Python 3.10+ 标准库 | 只读校验运行包引用、大小写、路径越界与孤立 `.moc3` |
-| `python -B -m unittest discover -s tests -v` | Python 3.10+ 标准库 | 运行 `doctor.py` 与 `check_delivery.py` 单元测试 |
+| `python scripts/check_delivery.py <入口或模型目录> [--json]` | Python 3.10+ 标准库 | 只读校验运行包引用、大小写、路径越界与孤立 `.moc3` |
+| `python -B -m unittest discover -s tests -v` | Python 3.10+ 标准库 | 测试自检、模型与离线示例。缺 Pillow 时跳过 PSD 测试 |
 
 </details>
 
@@ -233,11 +219,13 @@ live2d-prep-cubism/
 │   ├── packet.py            # Dot / 手操双轨离线发包脚本
 │   └── fixture.py           # 零外部素材 16 层示例猫生成器
 ├── tests/
+│   ├── test_review.py       # 离线示例、反馈模板与 PSD 检查
 │   ├── test_doctor.py       # doctor.py 单元测试
 │   └── test_delivery.py     # check_delivery.py 单元测试
 ├── assets/
+│   ├── demo.html            # 可直接打开的离线小猫示例
 │   ├── review.html          # 受 CSP 保护的离线图层审阅台模板
-│   ├── oc-*                 # 角色封面、设计对比和表情预览
+│   ├── oc-*                 # 角色封面、设计对比、转头和表情
 │   ├── banner.svg           # 原版小猫横幅
 │   └── preview.png          # 审阅台演示截图
 ├── README.md                # 英文首页

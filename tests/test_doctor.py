@@ -57,6 +57,24 @@ class DoctorTests(unittest.TestCase):
         self.assertFalse(down['ok'])
         self.assertTrue(any('23871' in m or str(port) in m for m in down['missing']))
 
+    def test_malformed_url_does_not_crash_or_echo_credentials(self):
+        urls = ['https://other.invalid/mcp?key=PRIVATE', 'http://127.0.0.1:bad/',
+                'http://[::1', 'http://127.0.0.1:0', 'http://user:PRIVATE@localhost:23871/mcp']
+        with mock.patch.object(doctor.socket, 'create_connection') as connect:
+            for url in urls:
+                with self.subTest(url=url):
+                    res = doctor.diagnose('rig', mcp_url=url)
+                    self.assertFalse(res['ok'])
+                    self.assertNotIn('PRIVATE', json.dumps(res))
+                    self.assertTrue(res['hint'])
+            connect.assert_not_called()
+
+    def test_disk_access_failure_is_a_diagnostic(self):
+        with mock.patch.object(doctor.shutil, 'disk_usage', side_effect=PermissionError('unavailable')):
+            result = doctor.diagnose('assembly', workdir=Path('.'))
+        self.assertFalse(result['ok'])
+        self.assertTrue(result['hint'])
+
     def test_chinese_and_spaced_workdir_readonly(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / '测试 角色 目录'

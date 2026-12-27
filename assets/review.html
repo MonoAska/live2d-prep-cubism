@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
-<title>图层审阅台</title>
+<title>角色试装 · Live2D Prep</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0c1524;color:#edf5ff;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif;--highlight:#80ebcf;--soft:#a4b6ce}
-main{height:100dvh;max-width:1800px;margin:auto;display:grid;grid-template-rows:auto 1fr;padding:0 18px 18px}
+main{height:100dvh;max-width:1800px;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr);padding:0 18px 18px}
 header,.row,nav,.tools,.swatches,.between{display:flex;align-items:center;gap:7px}header,.between{justify-content:space-between}
 header{min-height:70px}header b{font-size:18px;letter-spacing:.06em}header svg{vertical-align:middle;margin-right:10px}
 small{color:var(--soft);font:12px ui-monospace,monospace}header small{margin-left:20px}
-article{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:15px}
+article{min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:15px}
 aside,section{border-radius:18px;background:#162337;min-height:0;min-width:0}aside{overflow:auto;padding:21px;scrollbar-width:thin}
-section{display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+section{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
 .tools{padding:12px 16px;justify-content:space-between;flex-wrap:wrap}
 nav{flex-wrap:wrap}button,input,select,textarea{font:inherit;color:inherit;min-width:0}
 button,select{border:1px solid transparent;background:#283952;padding:7px 13px;border-radius:9px;cursor:pointer}
@@ -37,50 +37,107 @@ canvas:active{cursor:grabbing}.swatches button{border:2px solid #fff3;border-rad
 #hint{font-size:12px;color:var(--soft)}
 @media(max-width:790px){
 main{padding:0 7px 7px}header{min-height:45px;padding:0 6px}header b{font-size:15px}header small{display:none}
-article{grid-template-columns:1fr;grid-template-rows:minmax(230px,55%) 1fr;gap:7px}
+article{gap:7px}
 aside{padding:13px}section,aside{border-radius:12px}button,select{font-size:13px;padding:6px 8px}.tools{padding:7px 10px}
 #hint{display:none}#compare{width:100%;order:3}#compare input{margin:0}
 .swatches{gap:9px}.swatches button{width:20px;height:20px}#status{font-size:11px}
 }
-@media(max-height:490px) and (orientation:landscape){article{grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:1fr}header{display:none}main{grid-template-rows:1fr;padding:5px}.tools{padding:6px}}
+@media(max-height:490px) and (orientation:landscape){header{display:none}main{padding:5px}.tools{padding:6px}}
 .row button{white-space:nowrap;padding-inline:9px}
 #fit,#undo{flex:0 0 auto}
 #pad button{padding-inline:5px}
+
+[hidden]{display:none!important}
+header>div{white-space:nowrap}
+#poseGroup{margin-bottom:12px}#poseGroup p{margin:6px 0 0}#poseGroup[hidden]+#compareGroup[hidden]+hr{display:none}
+#states button,#modes button{flex:1;white-space:nowrap}
+#modes button{font-size:13px;padding:6px 8px}
+#states button{min-height:40px}
+#compareGroup p{margin-bottom:0}
+#boxTool{font-size:13px;padding:4px 12px;margin-bottom:8px}
+#boxRow{font-size:13px;color:#ffcfad;margin-bottom:8px}
+#clear{background:none;padding:1px 6px;text-decoration:underline}
+#box{overflow-wrap:anywhere}
+textarea{display:block;line-height:1.55}
+textarea::placeholder{color:#9eb2cf}
+#manual{margin:8px 0}
+.actions{margin:10px 0}
+#save{flex:.67}
+#status:empty,#notes:empty{display:none}
+.privacy{font-size:12px}
+details{border-bottom:1px solid #354359;padding:0 0 12px;margin:0 0 12px}
+details:last-child{border:none;margin:0;padding:0}
+summary{cursor:pointer;font-weight:600;padding:3px 0}
+summary small{float:right;font-weight:400}
+details[open] summary{margin-bottom:9px}
+summary:hover{color:var(--highlight)}
+:focus-visible{outline:2px solid #ffcf88;outline-offset:3px}
+button:focus-visible{position:relative;z-index:1}
+@media(max-width:790px){
+ article{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(200px,50%) minmax(0,1fr)}
+ #poseGroup{margin-bottom:9px}#states button{min-height:35px}hr{margin:12px 0}
+ #compareGroup p{font-size:12px;margin-top:6px}
+ h2{margin-bottom:6px}#comment{height:64px;font-size:16px;padding:7px}
+ #modes button{font-size:12px;padding:5px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ article{grid-template-columns:minmax(0,1fr) min(300px,44vw);grid-template-rows:minmax(0,1fr)}
+ main{grid-template-rows:minmax(0,1fr)}
+}
+@media(max-width:475px){
+ .tools{padding:6px 8px;gap:6px}
+ #views button{font-size:12px;padding:5px 7px}
+ #views{gap:4px}.swatches{gap:7px}.swatches button{width:19px;height:19px}
+ #compare{width:calc(100% - 165px);min-width:110px;gap:5px}
+}
 </style></head>
-<body><main><header><div><b><svg width="26" height="28" viewBox="0 0 26 28" fill="none" stroke="#80ebcf" stroke-linejoin="round" stroke-width="2"><path d="M2 8 13 2 24 8 13 14Z M2 14 13 20 24 14 M2 20 13 26 24 20"/></svg>图层审阅台</b><small>LAYER REVIEW</small></div><span id="project"></span></header>
+<body><main><header><div><b><svg width="26" height="28" viewBox="0 0 26 28" fill="none" stroke="#80ebcf" stroke-linejoin="round" stroke-width="2"><path d="M2 8 13 2 24 8 13 14Z M2 14 13 20 24 14 M2 20 13 26 24 20"/></svg>角色试装</b><small>LIVE2D PREP</small></div><span id="project"></span></header>
 <article>
 <section>
 <div class="tools"><nav id="views" aria-label="取景"></nav><div class="swatches" id="bg" aria-label="底色"></div></div>
 <div id="stage"><canvas aria-label="预览画布，滚轮缩放，可平移、微调图层或框选问题"></canvas></div>
-<div class="tools"><div class="row"><button id="minus" aria-label="缩小">−</button><small id="zoom"></small><button id="plus" aria-label="放大">＋</button><button id="fit">复位</button></div><label id="compare" hidden>A<input type="range" id="wipe" aria-label="对比分界" min="0" max="100" value="50">B</label><span id="hint">滚轮缩放 · 拖动画布</span></div>
+<div class="tools"><div class="row"><button id="minus" aria-label="缩小">−</button><small id="zoom"></small><button id="plus" aria-label="放大">＋</button><button id="fit">复位</button></div><label id="compare" hidden>原<input type="range" id="wipe" aria-label="对比分界" min="0" max="100" value="50">新</label><span id="hint">滚轮缩放 · 拖动画面</span></div>
 </section>
 <aside>
-<h2>姿态与选版</h2><nav id="states"></nav>
-<p id="abHint"></p><nav id="modes"></nav>
+<div id="poseGroup"><h2>看效果</h2><nav id="states" aria-label="姿态"></nav><p id="stateTip">切换姿态看细节，想改哪里就告诉 AI。</p></div>
+<div id="compareGroup"><nav id="modes" aria-label="对比方式"></nav><p id="abHint"></p></div>
 <hr>
-<div class="between"><h2>部件微调</h2><small id="total"></small></div>
+<div class="between"><h2><label for="comment">想改哪里？</label></h2><button id="boxTool" aria-pressed="false">框选</button></div>
+<div id="boxRow" hidden><span id="box"></span><button id="clear">取消框选</button></div>
+<textarea id="comment" rows="3" placeholder="例如，眼睛小一点，其他地方别变。也可以直接在对话里说。"></textarea>
+<div class="row actions"><button id="save">记一条</button><button class="accent" id="copy">复制意见</button></div>
+<p id="status" role="status">正在读取图层…</p>
+<textarea id="manual" aria-label="手动复制意见" readonly hidden></textarea>
+<ol id="notes"></ol>
+<p class="privacy">仅本页暂存，关闭前请复制到对话。</p>
+<hr>
+<details id="advanced">
+<summary>微调图层 <small id="total"></small></summary>
 <select id="part" aria-label="选择图层"></select>
 <div class="between"><div id="xy"></div><label><input type="checkbox" id="vis">显示</label></div>
 <div class="row" id="tools"></div>
 <p id="tip"></p>
 <div class="row" id="pad"><button data-d="-1,0" aria-label="向左">←</button><button data-d="1,0" aria-label="向右">→</button><button data-d="0,-1" aria-label="向上">↑</button><button data-d="0,1" aria-label="向下">↓</button><button id="undo">还原层</button></div>
-<hr>
-<div class="between"><h2>修改意见</h2><small id="box">未框选</small></div>
-<textarea id="comment" aria-label="意见" placeholder="描述问题和要保留的细节，也可先框选区域"></textarea>
-<div class="row"><button id="clear">取消框选</button><button id="save">记录意见</button></div>
-<ol id="notes"></ol>
-<hr><div class="row"><button id="reset">还原试调</button><button class="accent" id="download">导出反馈 JSON</button></div>
-<p id="status" role="status">正在读取图层…</p>
+<p>位置调整对所有姿态生效。切换姿态会清除临时显隐，原画不变。</p>
+<button id="reset">还原全部试调</button>
+</details>
+<details id="precise"><summary>保存精确反馈</summary>
+<p>需要让 AI 复现位移和框选时，下载文件再交给它。文件不含图片。</p>
+<button id="download">下载反馈文件 (.json)</button></details>
 </aside>
 </article></main>
 <script>
 'use strict';
-const [data,payload]=/*SCENE*/;
+const scene=/*SCENE*/null;
+if(!scene){
+ document.querySelector('main').innerHTML='<div style="padding:40px"><h1>先试试角色预览</h1><p>这是制作模板，还没有装入角色图层。</p><a style="color:#80ebcf" href="demo.html">打开小猫示例 →</a></div>'
+}else{
+const [data,payload]=scene;
 const $=id=>document.getElementById(id);
 const [W,H]=data.size, layers=data.layers,images=new Map(), byId=new Map(layers.map(a=>[a.id,a]));
 const cv=document.querySelector('canvas'),g=cv.getContext('2d'), stage=$('stage');
 const views=[['全图',[0,0,W,H]],...Object.entries(data.views)];
-let current=layers.at(-1),pose=data.states[0],mode=0,tool=0,view=0,bg=0;
+let current=[...layers].reverse().find(a=>!a.states||a.states.includes(data.states[0]))||layers.at(-1),pose=data.states[0],mode=0,tool=0,view=0,bg=0;
 let cx,cy,k,vw,vh,ready=false,drag=null,rect=null,notes=[],edits=new Map(),hidden=new Map();
 const clipBuf=new Map();
 const colors=['#e8ecf3','#172233','#ffffff','#49d58c','#e8ecf3'];
@@ -100,6 +157,10 @@ function fit(i=view){
 function resize(reset=false){
  const w=stage.clientWidth,h=stage.clientHeight;
  if(!w||!h)return;
+ if(k&&vw&&vh){
+  const [,,rw,rh]=views[view][1];
+  k*=Math.min(w/rw,h/rh)/Math.min(vw/rw,vh/rh)
+ }
  const d=Math.min(2,devicePixelRatio||1);
  vw=w;vh=h;cv.width=Math.round(vw*d);cv.height=Math.round(vh*d);
  g.setTransform(d,0,0,d,0,0);
@@ -129,6 +190,10 @@ function render(b){
 }
 function draw(){
  if(!ready||!vw||!vh)return;
+ const compare=!!data.reference||!!edits.size||!!hidden.size;
+ if(!compare&&mode!==0)setMode(0,false);
+ $('compareGroup').hidden=!compare;
+ $('stateTip').hidden=compare;
  g.clearRect(0,0,vw,vh);
  const ox=vw/2-cx*k,oy=vh/2-cy*k,bar=vw*Number($('wipe').value)/100;
  for(const b of mode===2?[false,true]:[mode===0]){
@@ -143,18 +208,26 @@ function draw(){
  $('zoom').textContent=Math.round(k*100)+'%';
  $('xy').textContent='X '+pos(current)[0]+'  ·  Y '+pos(current)[1];
  $('vis').checked=shown(current);$('total').textContent=layers.filter(shown).length+' / '+layers.length+' 层';
- $('box').textContent=rect?rect.join(', '):'未框选';
+ $('boxRow').hidden=!rect&&tool!==2;
+ $('box').textContent=rect?'已框选，写下想改的细节':'在画面上拖出红框';
+ $('hint').textContent=tool===2?'拖出红框':tool===1?'拖动蓝框内的图层':mode===2?'拖动滑杆对比':'滚轮缩放 · 拖动画面';
 }
 function setMode(i,redraw=true){
  mode=i;mark('modes',i);$('compare').hidden=i!==2;
  $('vis').disabled=i===1;$('undo').disabled=i===1;
+ document.querySelectorAll('[data-d]').forEach(b=>b.disabled=i===1);
+ const label=data.reference?'参考图':'初始画面';
+ $('abHint').textContent=i===2?'左侧是'+label+'，右侧是试调效果。拖动下方滑杆对比。':
+  i===1?'正在查看'+label+'。选择「试调」继续修改。':data.reference?'点「分屏对比」一起看参考图和试调效果。':'已试调。点「分屏对比」查看变化。';
  if(i!==0&&tool===1)setTool(0,false);
  if(redraw)draw()
 }
 function setTool(i,redraw=true){
  tool=i;mark('tools',i);if(i===1)setMode(0,false);
+ $('boxTool').setAttribute('aria-pressed',String(i===2));
+ $('boxTool').textContent=i===2?'结束框选':'框选';
  cv.style.cursor=['grab','move','crosshair'][i];
- $('tip').textContent=['点下方箭头移动 1 px，按住 Shift 移动 10 px。','拖动画布移动蓝框所示图层，松手后可微调。','在画面拖出红框，写下意见再点击「记录意见」。'][i];
+ $('tip').textContent=['点下方箭头移动 1 px，按住 Shift 移动 10 px。','拖动画布移动蓝框所示图层，松手后可微调。','在画面拖出红框，写下意见再点「复制意见」。'][i];
  if(redraw)draw()
 }
 function move(x,y,redraw=true){
@@ -176,10 +249,10 @@ function list(){
  notes.forEach((n,i)=>{
   const li=document.createElement('li'),del=document.createElement('button');
   del.textContent='移除';del.onclick=()=>{notes.splice(i,1);list()};
-  li.append(del,(i+1)+' · '+n.state+' / '+n.selected+' '+(n.rect?'['+n.rect.join(', ')+']':'')+' '+n.text);
+  li.append(del,(i+1)+' · '+n.state+' / '+n.view+(n.rect?' · 已框选':'')+'　'+n.text);
   $('notes').append(li)
  });
- $('status').textContent=notes.length+' 条意见 · 关闭前请导出，否则修改将丢失。'
+ notify(notes.length?'本页已记 '+notes.length+' 条，点「复制意见」可一起带走。':'')
 }
 function local(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
 function point(x,y){return [Math.round(Math.min(W,Math.max(0,cx+(x-vw/2)/k))),Math.round(Math.min(H,Math.max(0,cy+(y-vh/2)/k)))]}
@@ -210,15 +283,20 @@ cv.onlostpointercapture=()=>endDrag();
 cv.onwheel=e=>{e.preventDefault();if(ready&&!drag)zoom(e.deltaY<0?1.15:1/1.15,...local(e))};
 $('plus').onclick=()=>zoom(1.25);$('minus').onclick=()=>zoom(.8);$('fit').onclick=()=>fit();$('wipe').oninput=draw;
 $('project').textContent=(data.title||'未命名')+'  ·  '+W+' × '+H;
-$('abHint').textContent=(data.reference?'A 为参考原图':'A 为初始装配')+'，B 为试调。拖动分界线比较。';
+$('poseGroup').hidden=data.states.length<2;
 buttons('views',views.map(v=>v[0]),fit);
 buttons('states',data.states,i=>{
  if(!ready)return;
- if(data.states[i]!==pose){hidden.clear();pose=data.states[i];rect=null}
+ if(data.states[i]!==pose){
+  if(!completeDraft())return;
+  hidden.clear();pose=data.states[i];rect=null
+ }
  mark('states',i);draw()
 });
-buttons('modes',['B 试调','A 对照','分屏对比'],i=>{if(ready)setMode(i)});
-buttons('tools',['平移','移层','框选'],i=>{if(ready)setTool(i)});
+buttons('modes',['试调',data.reference?'参考图':'初始','分屏对比'],i=>{if(ready)setMode(i)});
+buttons('tools',['平移','移层'],i=>{if(ready)setTool(i)});
+$('boxTool').onclick=()=>{if(ready)setTool(tool===2?0:2)};
+$('advanced').ontoggle=()=>{if(!$('advanced').open&&tool===1)setTool(0)};
 buttons('bg',colors.map(()=>''),i=>{
  bg=i;stage.style.backgroundColor=colors[i];stage.classList.toggle('grid',i===4);mark('bg',i)
 });
@@ -227,6 +305,7 @@ buttons('bg',colors.map(()=>''),i=>{
  b.style.background=i===4?'conic-gradient(#eee 25%,#8797ae 0 50%,#eee 0 75%,#8797ae 0)':colors[i]
 });
 for(const a of [...layers].reverse())$('part').add(new Option(a.id,a.id));
+$('part').value=current.id;
 $('part').onchange=()=>{current=byId.get($('part').value);draw()};
 $('vis').onchange=()=>{
  if(!ready)return;
@@ -238,23 +317,69 @@ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=e=>{
  const [dx,dy]=b.dataset.d.split(',').map(Number),[x,y]=pos(current),s=e.shiftKey?10:1;move(x+s*dx,y+s*dy)
 });
 $('undo').onclick=()=>{if(!ready||mode===1)return;edits.delete(current.id);hidden.delete(current.id);draw()};
-$('reset').onclick=()=>{if(!ready)return;edits.clear();hidden.clear();rect=null;setMode(0,false);setTool(0,false);fit(0)};
-$('clear').onclick=()=>{if(!ready)return;rect=null;draw()};
-$('save').onclick=()=>{
- if(!ready)return;
+$('reset').onclick=()=>{if(!ready||!completeDraft())return;edits.clear();hidden.clear();setMode(0,false);setTool(0,false);fit(0)};
+$('clear').onclick=()=>{if(!ready)return;rect=null;notify();setTool(0)};
+function notify(text=''){
+ $('manual').hidden=true;
+ $('status').textContent=text
+}
+function remember(){
  const text=$('comment').value.trim();
- if(!text){$('status').textContent='请先描述要改的地方。';$('comment').focus();return}
- notes.push({...snapshot(),rect,text});rect=null;$('comment').value='';list();draw()
+ if(!text){
+  notify(rect?'请写下红框里想改的细节。':'先写一句想改的地方。');
+  $('comment').focus();return false
+ }
+ notes.push({...snapshot(),rect,text});rect=null;if(tool===2)setTool(0,false);$('comment').value='';list();draw();
+ return true
+}
+function completeDraft(){
+ if($('comment').value.trim())return remember();
+ if(rect){notify('红框还没有说明，请写下想改的细节或取消框选。');$('comment').focus();return false}
+ return true
+}
+function adjustments(s){
+ const changes=s.changes.map(a=>a.id+' → ('+a.x+', '+a.y+')');
+ for(const [id,visible] of Object.entries(s.visibility))changes.push(id+(visible?' 试显示':' 试隐藏'));
+ return changes.length?'试调参考（左上原点，绝对像素位置） '+changes.join('、'):''
+}
+function feedback(){
+ const items=notes.map((n,i)=>{
+  const where=[n.state,n.view];
+  if(n.comparison===1)where.push(data.reference?'参考图':'初始画面');
+  if(n.comparison===2)where.push('分屏，左侧占 '+n.split+'%');
+  if(n.rect)where.push('框选 x, y, 宽, 高 = '+n.rect.join(', '));
+  const a=n.comparison===1?'':adjustments(n);
+  return (i+1)+'. 【'+where.join(' · ')+'】'+n.text+(a?'\n   '+a:'')
+ });
+ const last=snapshot(),a=adjustments(last);
+ if(a&&(!notes.length||a!==adjustments(notes.at(-1))||last.state!==notes.at(-1).state))
+  items.push('当前画面【'+last.state+'】'+a);
+ if(!items.length)return '';
+ return ['试装意见 · '+data.fingerprint.slice(0,12)+' · '+W+' × '+H,...items].join('\n')
+}
+$('comment').oninput=()=>notify();
+$('save').onclick=()=>{if(ready)remember()};
+$('copy').onclick=async()=>{
+ if(!ready||!completeDraft())return;
+ const text=feedback();
+ if(!text){notify('先写一句想改的地方，或直接在对话里告诉 AI。');$('comment').focus();return}
+ try{
+  await navigator.clipboard.writeText(text);
+  notify('已复制，请回到对话粘贴给 AI。')
+ }catch{
+  notify('浏览器未能自动复制。请复制下方文字，再粘贴到对话。');
+  const box=$('manual');box.value=text;box.hidden=false;box.focus();box.select()
+ }
 };
 $('download').onclick=()=>{
- if(!ready)return;
- if($('comment').value.trim()||rect){$('status').textContent='还有未记录的批注，请先记录意见或取消框选并清空输入框。';return}
+ if(!ready||!completeDraft())return;
  const report={version:1,scene:data.fingerprint,size:data.size,...snapshot(),notes};
  const link=document.createElement('a');
  link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
  link.download='review-'+data.fingerprint.slice(0,12)+'.json';
  document.body.append(link);link.click();link.remove();
- setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+ setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+ notify('请将下载的反馈文件交给 AI，或告诉它文件保存在什么位置。')
 };
 Promise.all(Object.entries(payload).map(async([name,src])=>{
  const im=new Image();im.src=src;await im.decode();images.set(name,im)
@@ -262,4 +387,5 @@ Promise.all(Object.entries(payload).map(async([name,src])=>{
  ready=true;mark('states',0);mark('bg',0);setMode(0,false);setTool(0,false);resize(true);list();
  new ResizeObserver(()=>resize(false)).observe(stage)
 }).catch(()=>{$('status').textContent='无法读取图层，请检查素材或浏览器内存。'});
+}
 </script></body></html>

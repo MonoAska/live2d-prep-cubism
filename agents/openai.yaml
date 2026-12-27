@@ -1,4 +1,4 @@
 interface:
-  display_name: "Live2D 角色制稿与可动交付"
-  short_description: "发一张角色图或现有分层稿/模型包即可开始：自动识别进度、离线试装精修、Dot（Codex 个人云端智能体）或手操发包、Cubism PSD 交付、PSD2Live 绑定校验与桌宠续做"
-  default_prompt: "请使用 $live2d-prep-cubism 检查我提供的角色图片或文件，按最短路径带我制作或续做 Live2D 角色。"
+  display_name: "Live2D · 让你的 OC 活起来"
+  short_description: "发一张角色图看试装，或从已有画稿和模型继续制作 Live2D 桌宠"
+  default_prompt: "请用 $live2d-prep-cubism 带我做 Live2D 桌宠，先看看我已有的素材，缺什么再告诉我。"

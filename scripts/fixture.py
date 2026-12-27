@@ -48,8 +48,9 @@ def make(folder):
     for side,x in [('R',232),('L',484)]:
         part('Eye_'+side,x,348,124,112,lambda b,d,l,p:[
             d((5,5,119,107),ink)],states=['常态'])
-        part('Iris_'+side,x+22,349,80,120,lambda b,d,l,p:[
-            d((3,3,77,117),teal),d((12,5,69,88),ink),
+        # The default pose should match even in editors without the review mask.
+        part('Iris_'+side,x+22,349,80,112,lambda b,d,l,p:[
+            d((3,9,77,101),teal),d((12,12,69,88),ink),
             d((14,19,38,43),white),d((44,79,57,92),mint)],clip='Eye_'+side,states=['常态'])
         part('Blink_'+side,x,390,124,54,lambda b,d,l,p:[
             l([(11,38),(41,14),(83,14),(113,38)],ink,13)],states=['眨眼'])

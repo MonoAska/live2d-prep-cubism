@@ -4,6 +4,8 @@
 
 </div>
 
+[简体中文](README_zh.md) · [English](#get-started) · [角色效果](#preview)
+
 # 让你的 OC 活起来
 
 只需要一张角色图片，告诉 AI 你想要什么。
@@ -16,6 +18,22 @@
 
 你只需要决定她是不是你喜欢的样子。
 
+## 立刻开始
+
+把这段话复制给能使用本地文件和技能的 AI 助手，例如 Codex。
+
+```text
+请从这个仓库的根目录安装 live2d-prep-cubism 技能
+https://github.com/MonoAska/live2d-prep-cubism
+确认能用后，带我用自己的角色做桌宠。
+```
+
+**已经装好了？** 直接发图，说「先看看她眨眼的样子，发型别改」。有分层稿就给 PSD，有模型就给完整文件夹。下次在同一个作品目录里说「继续」即可。
+
+[还没有 AI 助手？](references/onboarding.md) · [先试小猫，不用安装](assets/demo.html) · [查看转头与表情](#preview)
+
+> 小猫示例在 GitHub 文件页点右上角的下载按钮，双击下载的 HTML 即可试用。制作自己的角色还取决于助手的绘图能力。自动绑定推荐单独安装的 [PSD2Live](https://github.com/tsunehimatoi/psd2live)，桌宠需要兼容播放器，一键复开仍在测试中。
+
 ## 从角色参考图到高精度立绘
 
 **想让她的眼睛更有辨识度，又不想改变她的神情？** 这个 Skill 会引导 AI 保留你喜欢的特征，让你对比不同设计，再把选中的细节做进分层立绘。
@@ -24,22 +42,27 @@
 
 这位 OC 试过两种锁孔形瞳孔，最终选了更柔和的一款，和胸前的心形锁相呼应。经过多轮选稿和精修，定稿为 **3258 × 4344 像素、104 层的 PSD**。[看看她转头和变换表情 ↓](#preview)
 
-> 自动绑定使用单独安装的 [PSD2Live](https://github.com/tsunehimatoi/psd2live)。桌面展示还需要兼容的播放器，一键启动和长时间运行仍在测试中。[查看中文上手指南](README_zh.md#立刻开始)
+## Get Started
 
-## Bring your OC to life
+Start with a character picture. Your AI assistant will help refine the design, separate the artwork into layers and preview movement.
 
-Share a character image and tell your AI assistant what you have in mind. It will guide you through separating the artwork into layers, rigging your character, and adjusting how she moves. You can start without drawing, modeling, or Live2D experience. You decide when she looks right.
+Use an assistant with local file and skill support, such as [Codex](https://developers.openai.com/codex/app/). Open a folder for your artwork and send this once.
+
+```text
+Install live2d-prep-cubism from the root of this repository
+https://github.com/MonoAska/live2d-prep-cubism
+Check that you can load it, then help me make a desktop pet.
+```
+
+**Already installed?** Share a picture and say “Show me a blink first. Keep the hairstyle.” You can also start with a layered PSD or the whole model folder. To resume, open the same folder and say “Continue.” If the skill doesn't appear, start a new chat or restart your assistant. [Skill setup](https://developers.openai.com/codex/skills/)
+
+**Just looking?** [Download the offline demo](assets/demo.html) using GitHub’s **Download raw file** button, then open the HTML in a browser. Try **眨眼** (blink) and **复制意见** (copy feedback). Paste your notes into the chat yourself. The demo needs no drawing software.
+
+Preparing your own art depends on your assistant’s tools. Automatic rigging uses a separate installation of [PSD2Live](https://github.com/tsunehimatoi/psd2live). Desktop display requires a compatible player. One-click relaunch and long sessions are still under test.
 
 **From reference to layered illustration.** The artist compared two pupil designs and chose the softer keyhole shape to echo the heart-shaped locket. After several rounds of feedback on the eyes, shoulders and skirt, the finished PSD measured **3258 × 4344 pixels across 104 layers**. [See nine head poses and six expressions ↓](#preview)
 
-Automatic rigging uses a separate installation of [PSD2Live](https://github.com/tsunehimatoi/psd2live). Desktop display requires a compatible player. One-click launch and long sessions are still under test.
-
 <div align="center">
-
-<p>
-  <a href="README.md"><strong>English</strong></a> ·
-  <a href="README_zh.md">简体中文</a>
-</p>
 
 <p>
   <a href="https://github.com/MonoAska/live2d-prep-cubism/stargazers"><img src="https://img.shields.io/github/stars/MonoAska/live2d-prep-cubism?style=flat-square&color=80ebcf&labelColor=111f36" alt="GitHub Stars" /></a>
@@ -56,24 +79,6 @@ Automatic rigging uses a separate installation of [PSD2Live](https://github.com/
 </p>
 
 </div>
-
----
-
-## Get Started
-
-### Already Using an AI Desktop Host (e.g., OpenAI Codex)
-
-Copy and send this single prompt to your AI assistant — no terminal, no manual cloning, no PATH setup required:
-
-```text
-Install the skill from https://github.com/MonoAska/live2d-prep-cubism, check that it works, and help me make a desktop pet from my character.
-```
-
-After approving the host's install prompt, simply drop in your character image (a single front illustration is enough), an existing layered PSD, or a runtime model folder. Give feedback in plain language like *"make the eyes slightly smaller, keep the hair unchanged"* or *"revert only the eyes to the previous version."*
-
-### Don't Have an AI Assistant Yet?
-
-👉 Follow the one-page setup guide: **[Onboarding & Installation Guide](references/onboarding.md)** (official host download, one-time sign-in notes, and safe upgrade/uninstall guarantees that never delete your artwork).
 
 ---
 
@@ -98,7 +103,7 @@ Watch how the eyelids, brows and mouth change together from a small smile to a l
 
 <div align="center">
   <img src="assets/preview.png" alt="Offline Layer Review Workbench showing the 16-layer built-in cat fixture" width="100%" />
-  <p><sub>Self-contained offline HTML Layer Review Workbench (<code>studio.py</code>) — same-scale A/B split wipe, pose switching, 1/10 px nudging, and red-box notes. Beginners can simply give natural-language feedback or annotated screenshots without exporting JSON. The built-in 16-layer cat fixture is only for self-checks or opt-in demos; if you share your own character art, the workflow starts directly with yours.</sub></p>
+  <p><sub>Try the <a href="assets/demo.html">offline demo</a> to compare poses and copy notes into your chat. Expand the layer tools for positioning and split-screen comparison.</sub></p>
 </div>
 
 </details>
@@ -107,33 +112,26 @@ Watch how the eyelids, brows and mouth change together from a small smile to a l
 
 ## How It Works
 
-```mermaid
-flowchart LR
-    A["Image / Layered PSD / Runtime<br/>Auto-detect entry & progress.md"] --> B["Offline Assembly & Plain-Language Fixes<br/>Preserve identity · Per-part rollback"]
-    B --> C{"Your Goal"}
-    C -->|"Layered PSD only"| D1["RGB8 sRGB Layered PSD<br/>Stop when ready"]
-    C -->|"Animated preview / Pet"| D2["PSD2Live Auto-Rigging<br/>Verify eyes/mouth · Check bundle"]
-    D2 --> D3["Runtime Check & Pet Handoff<br/>5-level honest delivery status"]
-    C -->|"Manual Rig / Livestream"| D4["Cubism Rigging / Custom Engine<br/>or WebGL + OBS Branch"]
-```
+| Your starting point | What happens first |
+|---|---|
+| Image or idea | Identify key features, then try a small section of the face. The assistant flags hidden areas that need new artwork. |
+| Layered PSD or editable project | Check the existing layers or reopen the chosen version. Stop at the PSD if you only need artwork. |
+| Runtime model | Match the model to its textures and check its files before trying a player. |
+| Changes | Ask to restore the previous eyes while keeping the current outfit. Compare the versions at the same scale. |
 
-- **Start where you are.** Existing layered PSDs skip re-splitting. If you have a complete runtime package, the assistant checks its files using Python’s standard library and skips image generation, rigging and Pillow installation. Say *"continue"* to resume from `progress.md` without overwriting the originals.
-- **Beginner-First Guardrails**: Starts from a single front illustration without demanding 3-view turnarounds, tool picks, or JSON handoffs upfront. All edits go into new working copies; nothing is uploaded, billed, installed, or camera-enabled without explicit consent.
-- **Full Power Retained**: Includes **Dot** (*personal cloud agent inside GPT's Codex*) and manual batch packaging, offline HTML review, Cubism-ready PSD export, local PSD2Live MCP guidance, and opt-in Cubism / custom-engine / WebGL + OBS livestream branches.
+Work stays in separate copies. Additional uploads, charges, software installation and camera use require your permission. For local-only work, check that the host can view your art locally before sharing it. Optional guides cover [artwork packets](references/packets.md), [manual rigging and streaming](references/routes.md) in Chinese.
 
 ---
 
 ## Verified Scope
 
-This skill separates five delivery levels (**Static Assembly / Animated Preview / Reopenable Project / Verified Runtime Package / Verified Desktop Pet**) and only claims what has actually been tested:
-
 | Capability | Status | Notes |
 |---|---|---|
-| Offline batch packets (Dot / Manual) & return QA | **Verified** | Python 3.10+ stdlib only, SHA-256 manifests, archive safety checks |
-| Offline HTML review workbench & RGB8 sRGB PSD export | **Verified** | Real `ImageCms` sRGB transform check, 8-bit PNG depth guard, full binary readback, Unicode/spaced paths |
-| Environment and runtime bundle checks (`doctor.py` / `check_delivery.py`) | **Basic checks passed** | Supply the `.model3.json` entry point. The validator checks references, filename case, path boundaries and file headers. Verify playback separately. |
+| Offline artwork packets | **Verified** | Creates a local ZIP and checks its manifest and integrity. Sending, generating and reviewing returned art are separate steps. |
+| Offline HTML review workbench & RGB8 sRGB PSD export | **Verified** | Real `ImageCms` sRGB transform check, 8-bit PNG depth guard, layer channel readback, Unicode/spaced paths |
+| Environment and runtime bundle checks (`doctor.py` / `check_delivery.py`) | **Basic checks passed** | Supply the model folder or a specific entry. Checks include file references, filename case, path boundaries, model headers and PNG chunks. Verify playback separately. |
 | Local PSD2Live import, eye and mouth corrections, and reopening | **Partially verified** | Tested blinks, mouth opening and head turns on two layered PSDs with PSD2Live 3.15.0 on Windows x64. See the [eye and mouth guide](references/psd2live.md#eye-mouth) for missing lashes, residual eye color or hidden mouth artwork. |
-| Standalone desktop pet player reopen & soak test | **Pending Real-Machine QA** | Delivers verified runtime packages and reopenable projects today; one-click offline desktop pet claims remain gated until player reopen & soak tests pass |
+| Standalone desktop pet player reopen & soak test | **Pending Real-Machine QA** | Check launch, relaunch and stability in the actual desktop player. |
 
 ---
 
@@ -143,16 +141,16 @@ This skill separates five delivery levels (**Static Assembly / Animated Preview 
 <summary><strong>1. Manual Skill Installation &amp; Dependencies</strong></summary>
 
 ```bash
-# OpenAI Codex / Antigravity / Universal (.agents/skills)
+# Codex project installation
 git clone https://github.com/MonoAska/live2d-prep-cubism.git .agents/skills/live2d-prep-cubism
 ```
 
-- `packet.py`, `doctor.py`, and `check_delivery.py` use **Python 3.10+ stdlib only** (100% offline).
+- `packet.py`, `doctor.py`, and `check_delivery.py` use **Python 3.10+ stdlib only**. The rig check probes a local port only.
 - `studio.py` and `psd_writer.py` require **Pillow 10+ (with `ImageCms`)**:
   ```bash
   python -m pip install "Pillow>=10"
   ```
-- OpenAI Codex includes [`agents/openai.yaml`](agents/openai.yaml) and also supports direct `$live2d-prep-cubism` invocation.
+- This skill includes [`agents/openai.yaml`](agents/openai.yaml) and also supports direct `$live2d-prep-cubism` invocation.
 
 </details>
 
@@ -166,8 +164,8 @@ git clone https://github.com/MonoAska/live2d-prep-cubism.git .agents/skills/live
 | `python scripts/studio.py preview <scene.json> <out.html>` | Python 3.10+, Pillow 10+ | Build a single-file CSP-sandboxed offline review page with scene fingerprint |
 | `python scripts/studio.py psd <scene.json> <out.psd>` | Python 3.10+, Pillow 10+ | Export an RGB8 sRGB PSD v1 with binary readback verification + `.layers.json` |
 | `python scripts/packet.py <brief.json> <agent\|dot\|manual> <out.zip>` | Python 3.10+ stdlib | Build a batch ZIP for an image agent, Dot (personal cloud agent inside GPT's Codex), or manual prompts |
-| `python scripts/check_delivery.py <model3.json_or_dir> [--json]` | Python 3.10+ stdlib | Read-only check of `.model3.json` references, exact case, traversal & orphan `.moc3` |
-| `python -B -m unittest discover -s tests -v` | Python 3.10+ stdlib | Run unit tests for `doctor.py` and `check_delivery.py` |
+| `python scripts/check_delivery.py <model_or_dir> [--json]` | Python 3.10+ stdlib | Read-only check of `.model3.json` references, exact case, traversal & orphan `.moc3` |
+| `python -B -m unittest discover -s tests -v` | Python 3.10+ stdlib | Check setup, model bundles and the demo. PSD test skips if Pillow is unavailable. |
 
 </details>
 
@@ -239,11 +237,13 @@ live2d-prep-cubism/
 │   ├── packet.py            # Offline Dot / manual ZIP packet generator
 │   └── fixture.py           # Zero-asset 16-layer geometric cat demo generator
 ├── tests/
+│   ├── test_review.py       # Offline demo and PSD smoke tests
 │   ├── test_doctor.py       # Unit tests for doctor.py
 │   └── test_delivery.py     # Unit tests for check_delivery.py
 ├── assets/
+│   ├── demo.html            # Standalone cat demo
 │   ├── review.html          # CSP-sandboxed offline review workbench template
-│   ├── oc-*                 # Character cover, design comparison and expressions
+│   ├── oc-*                 # Character cover, design, poses and expressions
 │   ├── banner.svg           # Original cat banner
 │   └── preview.png          # Review workbench screenshot
 ├── README.md                # English landing page

@@ -72,14 +72,21 @@ def check_workdir(workdir: Path, min_mb: int):
 
 
 def check_mcp_loopback(mcp_url: str, timeout: float = 1.0):
-    parsed = urlparse(mcp_url)
-    host = (parsed.hostname or '').lower()
+    # Invalid addresses can contain secrets. Never echo the supplied URL.
+    try:
+        parsed = urlparse(mcp_url)
+        host = (parsed.hostname or '').lower()
+        port = parsed.port
+    except ValueError:
+        return (False, 'Invalid local MCP address or port')
     if parsed.scheme not in ('http', 'https') or host not in LOOPBACK_HOSTS:
-        return (False, f'Refused non-loopback MCP URL (loopback only): {mcp_url}')
-    port = parsed.port or (443 if parsed.scheme == 'https' else 80)
+        return (False, 'Refused non-loopback MCP URL (loopback only)')
+    if port == 0 or parsed.username is not None:
+        return (False, 'Invalid local MCP port or embedded credentials')
+    port = port or (443 if parsed.scheme == 'https' else 80)
     try:
         with socket.create_connection((host, port), timeout=timeout):
-            return (True, f'local MCP port reachable at {host}:{port}')
+            return (True, f'Local port reachable at {host}:{port}; MCP handshake not tested')
     except OSError:
         return (False, f'Local PSD2Live MCP not listening at {host}:{port}')
 
@@ -98,8 +105,11 @@ def diagnose(step: str, *, workdir: Path | None = None, mcp_url: str = DEFAULT_M
         missing.append(f'Python 3.10+ required (found {py_ver})')
 
     if workdir is not None:
-        wd_ok, free_mb, wd_msg = check_workdir(workdir, min_mb)
-        capabilities['workdir'] = {'path': str(workdir.resolve()), 'free_mb': free_mb, 'status': wd_msg}
+        try:
+            wd_ok, free_mb, wd_msg = check_workdir(workdir, min_mb)
+        except (OSError, RuntimeError, ValueError):
+            wd_ok, free_mb, wd_msg = False, None, 'Unable to check the output directory'
+        capabilities['workdir'] = {'path': str(workdir.absolute()), 'free_mb': free_mb, 'status': wd_msg}
         if not wd_ok:
             missing.append(wd_msg)
 
@@ -115,11 +125,22 @@ def diagnose(step: str, *, workdir: Path | None = None, mcp_url: str = DEFAULT_M
         if not mcp_ok:
             missing.append(mcp_msg)
 
+    hint = '当前步骤所需的基础检查通过。'
+    if not py_ok:
+        hint = '请先查找已有的 Python 3.10 或更新版本。'
+    elif workdir is not None and not wd_ok:
+        hint = '请选一个可保存作品且空间足够的文件夹，原文件不用移动。'
+    elif norm in ('assembly', 'all') and not pil_ok:
+        hint = '生成自己的分层预览需要 Pillow 和 ImageCms。可以先打开随附示例，无需安装。'
+    elif norm in ('rig', 'all'):
+        hint = ('本机端口可达，还需确认 PSD2Live 的身份和工具列表。' if mcp_ok else
+                '请先检查 PSD2Live 是否已启动并开启本机连接。无需在聊天里发送密钥。')
     return {
         'ok': not missing,
         'step': norm,
         'capabilities': capabilities,
         'missing': missing,
+        'hint': hint,
     }
 
 
@@ -134,7 +155,8 @@ def main():
 
     res = diagnose(args.step, workdir=args.workdir, mcp_url=args.mcp_url, min_mb=args.min_mb)
     if args.as_json:
-        print(json.dumps(res, ensure_ascii=False, indent=2))
+        # ASCII escapes keep piped JSON readable across Windows code pages.
+        print(json.dumps(res, ensure_ascii=True, indent=2))
     else:
         status = 'READY' if res['ok'] else 'MISSING'
         print(f"[{status}] step={res['step']}")
@@ -142,6 +164,7 @@ def main():
             print(f'  + {key}: {val}')
         for item in res['missing']:
             print(f'  - missing: {item}')
+        print('  ' + res['hint'])
     raise SystemExit(0 if res['ok'] else 1)
 
 

@@ -8,7 +8,12 @@ import sys
 import json
 import re
 from pathlib import Path
-from PIL import Image, ImageCms
+try:
+    from PIL import Image, ImageCms
+except ImportError:
+    if __name__ == '__main__':
+        sys.exit('生成预览或 PSD 需要 Pillow 10+ 和 ImageCms。仅试用请直接打开 assets/demo.html。')
+    raise
 
 
 _SRGB_PROFILE = ImageCms.createProfile('sRGB')
@@ -134,8 +139,10 @@ def preview(src, out):
         payload[name] = 'data:image/png;base64,'+base64.b64encode(buf.getvalue()).decode()
     tpl = (Path(__file__).resolve().parents[1]/'assets'/'review.html').read_text(encoding='utf-8')
     obj = json.dumps([data, payload], ensure_ascii=True, separators=(',',':')).replace('<',r'\u003c')
-    with out.open('x', encoding='utf-8') as f:
-        f.write(tpl.replace('/*SCENE*/', obj))
+    marker = '/*SCENE*/null'
+    check(tpl.count(marker) == 1, 'Invalid review template. Check the installed skill files.')
+    with out.open('x', encoding='utf-8', newline='\n') as f:
+        f.write(tpl.replace(marker, obj))
     print(out, len(data['layers']), 'layers', data['fingerprint'][:12])
 
 
@@ -176,4 +183,9 @@ def main():
 if __name__ == '__main__':
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(errors='backslashreplace')
-    main()
+    try:
+        main()
+    except FileExistsError as exc:
+        sys.exit(f'已保留原文件。请换一个新的输出名称再试：{exc.filename}')
+    except (ValueError, OSError) as exc:
+        sys.exit(f'制作未完成，请检查素材与输出路径。{exc}')
